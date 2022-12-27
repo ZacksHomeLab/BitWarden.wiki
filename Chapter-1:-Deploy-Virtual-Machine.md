@@ -55,6 +55,7 @@ CPU Cores: 2 (1 after performing all the needed updates/configurations)
 # Step 2. Update VM Core Count
 * By default, a new virtual machine is set to 1 core. We need to adjust this to 2. 
 * Right-click your newly created VM and click Settings
+
 ![image](https://user-images.githubusercontent.com/107972707/209594775-1977b209-1427-4f98-88ef-4091f7873307.png)
 
 * Click Processor on the left-hand side
