@@ -241,6 +241,73 @@ The scenario assumes you need to adjust the number of licenses. You may set a pr
 
 ![image](https://user-images.githubusercontent.com/107972707/209694372-cb6e0f6c-38f5-4a30-951a-01cc3b6e54b8.png)
 
+## How-To Create a Collection
+* Collections are kind of like file shares. You can set up collections to where a department may have their own collection and one or many people have access to more than one collection.
+* Depending on how large your organization is, you may want to use groups to manage a user's access to collections. I do this regardless of the size of the organization. So, if I have an HR collection, I would create an HR Group for said collection. So, if someone were to ask me for access to a collection, I'll just add the user to the group affiliated with said collection.
+
+### Step 1. Create Collection
+* Browse to your Self-Hosted instance: https://bitwarden.example.com (replace example.com with your domain)
+* Click Organization - Manage - Collections:
+
+![image](https://user-images.githubusercontent.com/107972707/209703066-e99a90b0-44f5-4a4a-9cd8-5c8dfa2bb629.png)
+
+* Click New Collection:
+
+![image](https://user-images.githubusercontent.com/107972707/209703124-d34b0ff3-cd48-470e-b10f-e69cb95d43e0.png)
+
+* In my example, I want to create an 'IT' collection. So, I'll input the name 'IT' and click Save:
+
+![image](https://user-images.githubusercontent.com/107972707/209703316-5b5baf7e-71df-421e-80b9-c91d03143a42.png)
+
+### Step 2. Create Group Affiliated W/ Collection 
+* Browse to your Self-Hosted instance: https://bitwarden.example.com (replace example.com with your domain)
+* Click Organization - Manage - Groups:
+
+![image](https://user-images.githubusercontent.com/107972707/209702872-34ec61a7-d48b-4436-af88-351ef789e740.png)
+
+* Click New Group:
+
+![image](https://user-images.githubusercontent.com/107972707/209703377-d9f45701-0c44-4cd3-b9fc-32be89790c2e.png)
+
+* In Step 1, I created an IT Collection. I would like to create an IT group affiliated with said collection.
+* I'll input the name 'IT' and select the IT collection under Access Control, like so:
+
+![image](https://user-images.githubusercontent.com/107972707/209703501-00e6d0bc-8a5c-448c-88e8-3160f7651038.png)
+
+### Step 3. Add Users to Group
+* Once the group has been created, you can now add the individuals to said group that require access to your new collection. 
+* Click Organizations - Manage - Members:
+
+![image](https://user-images.githubusercontent.com/107972707/209703677-5f20ef7f-6cc9-4132-9d9e-373532520b71.png)
+
+* Select the user that will be added to your newly created group by selecting the user and clicking Groups:
+
+![image](https://user-images.githubusercontent.com/107972707/209703773-5b38da59-4b46-4cea-b2cc-cf881184b865.png)
+
+* I want this user added to my 'IT' group that I created in Step 2:
+
+![image](https://user-images.githubusercontent.com/107972707/209703844-e7879e37-9323-4b84-9cdf-329e2d6104b6.png)
+
+* They may need to logout/login to see their new collection.
+
+## How-To Add User to Collection
+* As mentioned in 'How-To Create a Collection', I use groups to manage my collection access. So, the user will need to be added to the affiliated group with said collection.
+* Browse to your Self-Hosted instance: https://bitwarden.example.com (replace example.com with your domain)
+* Click Organizations - Manage - Members:
+
+![image](https://user-images.githubusercontent.com/107972707/209703677-5f20ef7f-6cc9-4132-9d9e-373532520b71.png)
+
+* Select the user that require their group membership to be updated and select Groups:
+
+![image](https://user-images.githubusercontent.com/107972707/209703773-5b38da59-4b46-4cea-b2cc-cf881184b865.png)
+
+* I want this user added to the 'IT' group that has access to the 'IT' collection:
+
+![image](https://user-images.githubusercontent.com/107972707/209703844-e7879e37-9323-4b84-9cdf-329e2d6104b6.png)
+
+* Click Save
+* The user may need to logout/login to see the new collection.
+
 # Software Management
 * this section is for individuals who need to aid end-users in deploying software to their devices (e.g., computers, phones, etc).
 * Yes, you can do this with an MDM but some of us work on little to zero budgets.
