@@ -331,7 +331,7 @@ Create Email Account
 
 ![image](https://user-images.githubusercontent.com/107972707/209603383-4f828482-4773-4ad8-83b2-6bf150b25394.png)
 
-Step 12b. Add SMTP to BitWarden
+## Step 12b. Add SMTP to BitWarden
 * Now that I have my new BitWarden email account, I'll need to SSH into my BitWarden server and edit the global environment variables file.
 * Switch to the BitWarden service account:
 
@@ -359,7 +359,7 @@ Step 12b. Add SMTP to BitWarden
 
 `bash /opt/bitwarden/bitwarden.sh restart`
 
-# Step 14. Promote Self-Hosted BitWarden Account to Admin
+# Step 13. Promote Self-Hosted BitWarden Account to Admin
 * Now, you'll need to elevate your newly created BitWarden account as the Organization Admin.
 * SSH back into your BitWarden server if you have not done so already and switch to the BitWarden service account:
 
@@ -399,7 +399,7 @@ adminSettings__admins=zack@zackshomelab.com,example2@zackshomelab.com
 
 ![image](https://user-images.githubusercontent.com/107972707/209604113-5c631c9b-d9ae-453b-a68a-5dafb8827621.png)
 
-# Step 15. Verify Self-Hosted BitWarden Account's Email
+# Step 14. Verify Self-Hosted BitWarden Account's Email
 * Now that you are an admin, we'll need to verify your BitWarden account's email address for its personal vault
 * Login to your Self-Hosted BitWarden Instance: https://bitwarden.example.com/ (replace example.com with your domain)
 * Click Verify Email:
@@ -412,7 +412,7 @@ adminSettings__admins=zack@zackshomelab.com,example2@zackshomelab.com
 
 * Login
 
-# Step 16. Import Organization's License File
+# Step 15. Import Organization's License File
 •	In Step 6 of this chapter we created our organization. We'll need to add our organization to our self-hosted BitWarden. This will require us to download our subscription file from our online BitWarden account. This can be done by following:
 ** Browse to the online BitWarden vault: https://vault.bitwarden.com/
 ** Login with your account you created in Step 6
