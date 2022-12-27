@@ -67,7 +67,19 @@ Follow your organization's setup process for new VMs or follow the instructions 
 * How-To Restore from Backups
 
 # Chapter 5: Admin Training
-I'll need to adjust my documentation, but this should be here soon.
+This chapter is broken down into these sections:
+* Software Maintenance
+* * Backups
+* * Updates
+* User Management
+* * How-To Add New Users
+* * How-To Setup Emergency Access
+* * How-To Create a Collection
+* * How-To Add User to Collection
+* Software Management
+* * How-To Setup BitWarden on Mobile Device
+* * How-To Setup BitWarden on Browser
+* * How-To Setup BitWarden on Computer
 
 # Chapter 6: User Training
 I'll need to adjust my documentation, but this should be here soon.
