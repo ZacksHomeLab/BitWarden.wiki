@@ -1,8 +1,8 @@
 # System Requirements
-Operating System: Ubuntu LTS 22.04.1
-HDD: 50GB
-RAM: 4GB
-CPU Cores: 2 (1 after performing all the needed updates/configurations)
+* Operating System: Ubuntu LTS 22.04.1
+* HDD: 50GB
+* RAM: 4GB
+* CPU Cores: 2 (1 after performing all the needed updates/configurations)
 
 # Step 1. Create Virtual Machine
 * This step assumes you have your network switch adapter already configured.
