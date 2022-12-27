@@ -2,9 +2,8 @@
 When it comes to new services, I like to summarize the administrative tasks as my documentation can be a bit overwhelming. This chapter will summarize the administrative tasks for BitWarden.
 
 # User Management
-The scenario assumes you need to adjust the number of licenses. You may set a predefined number of users per month, but I tend to save costs as much as I can by updating our licenses as we need to. 
-
 ## How-To Add New Users
+The scenario assumes you need to adjust the number of licenses. You may set a predefined number of users per month, but I tend to save costs as much as I can by updating our licenses as we need to. 
 
 ### Step 1. Adjust User Count
 * This is currently done through BitWarden's online vault. You MUST have administrator access to your BitWarden Cloud instance.
