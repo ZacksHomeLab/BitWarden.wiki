@@ -9,7 +9,8 @@ This page will demonstrate the high-level steps for each chapter.
 * RAM: 4GB
 * CPU Cores: 2 (1 after performing all the needed updates/configurations)
 ## High Level Steps:
-* Deploy Virtual Machine. (This step varies by organization. We use VMWare ESXI but in this example, I'll be deploying the virtual machine in Hyper-V so most of anyone can follow said instructions).
+* Create Virtual Machine
+* Update VM Core Count
 
 # Chapter 2: Operating System Setup
 ## High Level Steps:
