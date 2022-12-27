@@ -1,4 +1,3 @@
-# Chapter 2: Operating System Setup
 ## High Level Steps:
 Follow your organization's setup process for new VMs or follow the instructions in this chapter.
 * Install Ubuntu 22.04.1 LTS
@@ -220,3 +219,156 @@ Follow your organization's setup process for new VMs or follow the instructions 
 * Install the above packages:
 
 `sudo apt-get -y install ntp realmd libnss-sss libpam-sss sssd sssd-tools adcli samba-common-bin oddjob oddjob-mkhomedir packagekit`
+
+## Step 2f. Set Hostname
+* In this step, we'll need to set the Fully-Qualified Domain Name of our server. By running the following command (replace example.com with your domain):
+
+`sudo hostnamectl set-hostname zhlbitwarden01.example.com`
+
+## Step 2g. Set TimeZone
+* This will be different for each environment. I will be using my Domain Controller with the PDC Emulator role to manage my time for this server. 
+* Open NTP's configuration file:
+
+`sudo nano /etc/ntp.conf`
+
+* Remove the provided time server pools (e.g., pool 0.ubuntu.pool.ntp.org iburst) and replace it with my Domain Controller with the PDC Emulator role:
+
+![image](https://user-images.githubusercontent.com/107972707/209597778-d0cad2bc-bd62-4f55-a616-64ac4a8d073b.png)
+
+* Restart NTP:
+
+`sudo systemctl restart ntp`
+
+## Step 2h. Configure SSH
+* This step is moreso for me and will vary by organization and environment. I only allow SSH through my 'server_admin' groups in Active Directory (Active Directory will be added in later steps). So, in preparation, I'll be building the configuration file to disallow the root user and allow my Active Directory Server Admin group SSH Access to said server. 
+* Create a SSH Configuration file (it will be empty):
+
+`sudo nano /etc/ssh/sshd_config.d/allow_ad_groups.conf`
+
+* To achieve my goal, I'll need to input the following into said file:
+
+```
+# Disable Root Login
+PermitRootLogin no
+# Groups that are allowed to SSH into the server
+# You may comment the line below if the server will not join the domain
+AllowGroups "server_admins"
+```
+
+* Save the file
+* Restart SSH:
+
+`sudo systemctl restart ssh`
+
+## Step 2i. Join Active Directory
+* Note: If you are not using Active Directory, you may skip to Chapter 3)
+* To join my Active Directory domain, I'll just need to run the following command:
+
+```
+# Replace example.com with your domain and provide a username that has permissions to join computers to your domain
+sudo realm join example.com --user=account_with_permissions
+```
+
+* Once you've authenticated, run the following command to verify if you're conencted:
+
+`sudo realm list`
+
+## Step 2j. Modify Active Directory Settings
+* This step may be different for each organnization.
+* The first thing I like to do is create home directories for accounts upon sign-in, which can be accomplished by running:
+
+```
+sudo tee /usr/share/pam-configs/mkhomedir <<'EOF'
+Name: activate mkhomedir
+Default: yes
+Priority: 900
+Session-Type: Additional
+Session:
+	required pam_mkhomedir.so umask=0022 skel=/etc/skel
+EOF
+```
+* Enable mkhomedir:
+
+`sudo pam-auth-update --enable mkhomedir`
+
+* The second thing I like to do is creating my own SSSD config as this will allow me to leave/join a server from the domain and keep the changes I make for SSSD (e.g., disabling cached credentials).
+* Create a SSSD config file with changes like so **(GO THROUGH THIS FILE AFTERWARDS AND READ THE COMMENTS AS YOU'LL NEED TO UPDATE THIS FOR YOUR ENVIRONMENT)**:
+
+```
+sudo tee /etc/sssd/conf.d/example.conf <<'EOF'
+[sssd]
+
+# Replace example.com with your domain
+domains = example.com
+config_file_version = 2
+services = nss, pam
+
+# Replace example.com with your domain		 
+[domain/example.com]
+default_shell = /bin/bash
+krb5_store_password_if_offline = True
+cache_credentials = False
+# Replace example.com
+krb5_realm = example.com
+realmd_tags = manages-system joined-with-adcli
+id_provider = ad
+# If use_fully_qualified_names is set to false, have your fallback_homedir be this
+fallback_homedir = /home/%u
+# Replace example.com
+ad_domain = example.com
+# This is so you don't have to type @example.com for your usernames
+use_fully_qualified_names = False
+ldap_id_mapping = True
+access_provider = simple
+# Replace this with the group name of your server admins
+simple_allow_groups = server_admins
+EOF
+```
+* Save the file
+* (Make the necessary changes by opening the file again and tweak the file to your environment)
+* Set the following permissions to your new SSSD configuration file:
+
+`sudo chmod 600 /etc/sssd/conf.d/example.conf`
+
+* NOTE: if you are using your Active Directory account, you need to switch to a different user now as you will lose connection otherwise
+* Stop SSSD:
+
+`sudo systemctl stop sssd`
+
+* Point SSSD service to your new configuration file:
+
+`sudo ssd --config /etc/sssd/conf.d/contoso.conf`
+
+* Perform a configuration file check to make sure you didn't have any syntax errors or incorrect values:
+
+`sudo sssctl config-check`
+
+![image](https://user-images.githubusercontent.com/107972707/209599160-e55b2f82-43f9-446f-af87-8d94bcabc5d3.png)
+
+* Restart SSSD:
+
+`sudo systemctl restart sssd`
+
+* NOTE: if sssd hanges, hit ctrl+c and run the above command again.
+
+## Step 2k. Add Active Directory Groups as Sudoers
+* Run the following command to create your own sudoer's file:
+
+`sudo visudo /etc/sudoers.d/example-domain`
+
+* Add your Active Directory Group's who require sudoer access to this server. In my example, I want my Active Directory group 'server_admins' added. 
+* Since I disabled use_fully_qualified_names in my SSSD config, I'll just need to type server_admins as my group name rather than server_admins@example.com.
+* Add the following into the sudoer's file:
+```
+# The @contoso.com has to be omitted as we set use_fully_qualified_names to False in our custom SSSD config
+%server_admins ALL=(ALL) ALL
+```
+
+* Save the file
+* Verify changes by opening a second SSH connection to your server with an account attached to your allowed Active Directory groups and try performing a sudo command like:
+
+`sudo echo "hi"`
+
+![image](https://user-images.githubusercontent.com/107972707/209599553-6c93e409-61f9-4532-9bf5-dbd49930f6e0.png)
+
+## Proceed to Chapter 3
