@@ -444,7 +444,26 @@ Emergency access is for if you were to forget your master password, we'll be abl
 # Advanced Password Management Tutorials
 ## How-To Prioritize Logins
 *  
+
 ## How-To Enable Autofill on Page Load
-* 
+* If you would like BitWarden to automatically load your username/passwords upon loading a page, follow these steps!
+* Open the Browser Extension and click Settings:
+
+![image](https://user-images.githubusercontent.com/107972707/209734791-8659334d-c1b4-4473-8f4d-6ec67e9244f8.png)
+
+* Scroll and click Options under Other:
+
+![image](https://user-images.githubusercontent.com/107972707/209734828-55132f2b-f65e-46af-ae24-07a047181d56.png)
+
+* Scroll and Check Auto-fill on page load:
+
+![image](https://user-images.githubusercontent.com/107972707/209734870-b73d551e-7b98-4018-a340-cb799a90186a.png)
+
+* Verify Default autofill setting for login items is set to Auto-fill on page load:
+
+![image](https://user-images.githubusercontent.com/107972707/209734894-e75344d5-dfd6-4b84-b251-bd1d588faaec.png)
+
+* Settings are saved automatically!
+
 ## How-To Utilize Custom Fields
 * 
