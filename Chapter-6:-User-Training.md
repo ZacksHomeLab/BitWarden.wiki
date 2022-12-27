@@ -44,3 +44,27 @@ You can access BitWarden from the following methods:
 * BitWarden's Desktop App: (If you prefer using the Desktop Application and you do not have it installed, see IT for assistance).
 
 ## How-To Setup Emergency Access
+Emergency access is for if you were to forget your master password, we'll be able to help you access your saved password or other important information. 
+
+* Log into BitWarden: https://bitwarden.example.com (replace example.com with your domain)
+* Click the User Profile icon in the top-right and select Account Settings:
+
+![image](https://user-images.githubusercontent.com/107972707/209693799-37159fa2-e881-427b-b2db-a33ea6370ed2.png)
+
+* Click Emergency Access on the left-hand side:
+
+![image](https://user-images.githubusercontent.com/107972707/209693845-823f992a-8a22-4767-8d3e-94064fcfc34a.png)
+
+* Click Add emergency contact:
+
+![image](https://user-images.githubusercontent.com/107972707/209693888-2b42c9d2-ccfb-4e46-9dd2-28b7945a7e5e.png)
+
+* Input your supervisor's email address, select Takeover, and have the wait time be 7 days:
+
+![image](https://user-images.githubusercontent.com/107972707/209694058-f7172b23-d37d-46a2-bcfc-11cc341d0e1c.png)
+
+# Password Management Tutorials
+## How-To Save a Password
+## How-To Access a Password
+## How-To Update a Password
+## How-To Share a Password
