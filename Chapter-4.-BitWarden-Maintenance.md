@@ -32,7 +32,317 @@
 `sudo crontab -e`
  
 * Add the following line to run the script twice a day at midnight and at noon:
+
 `0       0,12    *       *       *       sleep "$(expr "$RANDOM" / 10)"; /opt/bitwarden/bitwarden_cert_renewal.sh`
  
 * Save the file
 
+# How-To Automate Backups
+* This will also vary by your organization as some people have a dedicated SAN, NAS, or File Server for backups. In my example, I'll just be demonstrating the overview of how to configure backups. You'll have to adjust the Folder Mapping to your organization's requirements (i.e., I mount the file share to the server to directly copy backups to my file server, your way of mounting may be different than my example).
+* NOTE: Step 2 through 7 are examples of 'how' to create a service account, create a network share, and mount the share to Linux. If you know how to do this, you can skip to Step 8 but it is required to get the backup script to work. (Well, you can store the backups locally but that's a dumb idea)
+* Before we begin, the script that I use for Automated Backups is wrote in PowerShell as PowerShell can be used between different OSes. So, if you deploy BitWarden in Windows, you'll only need to adjust a few functions to get it compatible with Windows. 
+ 
+## Step 1. Install PWSH
+* Skip this if you have already installed PowerShell.
+* Update the list of packages:
+
+`sudo apt-get -y update`
+ 
+* Install Pre-requisite packages:
+
+`sudo apt-get install -y wget apt-transport-https software-properties-common`
+ 
+* Change to your root directory:
+
+`cd ~`
+ 
+* Downloadthe Microsoft repository GPG keys:
+
+```
+wget -q "[https://packages.microsoft.com/config/ubuntu/$(lsb_release -rs)/packages-microsoft-prod.deb](https://packages.microsoft.com/config/ubuntu/$(lsb_release%20-rs)/packages-microsoft-prod.deb)"
+```
+* Register the Microsoft Repository GPG Keys:
+
+`sudo dpkg -i packages-microsoft-prod.deb`
+ 
+* Update the list of packages after adding packages.microsoft.com:
+
+`sudo apt-get -y update`
+
+* Install PowerShell:
+
+`sudo apt-get -y install powershell`
+ 
+## Step 2. Create Backup Service Account
+* This will vary on your environment/organization. I tend to create dedicated backup service accounts for each service. So, I'll be creating an Active Directory user named backup_bitwarden which will be used later.
+
+![image](https://user-images.githubusercontent.com/107972707/209605474-050e7045-4f74-4dd2-82cc-506c3138c82b.png)
+
+![image](https://user-images.githubusercontent.com/107972707/209605483-1501bcc0-b533-4db6-a6e1-52eb4b7c1431.png)
+
+![image](https://user-images.githubusercontent.com/107972707/209605501-97e66221-e245-4cc6-9aa6-c6271bb7f24a.png)
+
+* We can utilize our BitWarden Password Manager now to store the new credentials!
+
+![image](https://user-images.githubusercontent.com/107972707/209605526-ffaea938-7b65-43c3-866f-6f67a8025f08.png)
+
+## Step 3. Create Network Share for Backups
+* This will definitely vary by environment/organization. In my example, I'll be creating a network share on backups.zackshomelab.com and give our service account access to said share. 
+* First, I'll need to create a folder and share it
+* Below, I've created a backups-bitwarden folder
+
+![image](https://user-images.githubusercontent.com/107972707/209605566-9f53b9aa-3b7d-4f06-916c-2df1cde8b40e.png)
+
+* I can share the folder by right-clicking said folder and selecting Properties. Within Properties, browse to the sharing tab and click 'Advanced Sharing'
+
+![image](https://user-images.githubusercontent.com/107972707/209605593-7c8dacfc-9099-4af1-b6c5-e2f1d2cc958e.png)
+
+* Check 'Share this folder'
+* Share name: leave the default value
+* Click Permissions
+
+![image](https://user-images.githubusercontent.com/107972707/209605617-d1879f8d-f3ee-4efa-bab9-7859689f3f11.png)
+
+* Remove Everyone
+
+![image](https://user-images.githubusercontent.com/107972707/209605630-d904caf7-60e1-4d61-9877-c031855637d7.png)
+
+* Give the BitWarden service account full control
+
+![image](https://user-images.githubusercontent.com/107972707/209605645-20007245-ef36-4e9f-935f-4af52a87db0f.png)
+
+* Click Apply Ok
+* Click Apply then go to the Security Tab
+* Click Advanced
+
+![image](https://user-images.githubusercontent.com/107972707/209605673-753dc513-3450-49f9-8ebd-d51b8545adc6.png)
+
+* Click Disable inheritance
+
+![image](https://user-images.githubusercontent.com/107972707/209605689-5f11ba4e-827c-46ae-9683-b0c0b65bdf2d.png)
+
+* Click Remove all inherited permissions from this object
+
+![image](https://user-images.githubusercontent.com/107972707/209605720-2bf81947-3c5d-4e9d-9a9b-c7d7dceff2eb.png)
+
+* Click Add
+
+![image](https://user-images.githubusercontent.com/107972707/209605734-4fb0b0f3-cd85-4603-9c5d-17c7254cbf23.png)
+
+* Click Select a principal
+
+![image](https://user-images.githubusercontent.com/107972707/209605756-67c0681b-fa56-438a-ab21-a80ac899a6ba.png)
+
+* Select the BitWarden Service Account and click Ok
+
+![image](https://user-images.githubusercontent.com/107972707/209605776-d796b4f7-4512-4da9-91e5-ed90fff47e11.png)
+
+* Check Full Control and click Ok
+
+![image](https://user-images.githubusercontent.com/107972707/209605810-2b18a576-d188-4a57-85b1-fa9690922659.png)
+
+* Click Save changes
+* Depending on your environment, you may want to add more accounts. (not shown is me adding the 'Administrators' group back to the share for access as well)
+
+## Step 4. Connect Network Share to BitWarden Server
+* While SSH'd into your BitWarden server as a sudoer user, install the following packages:
+
+`sudo apt-get -y install autofs cifs-utils`
+ 
+* Enable AutoFS on boot:
+
+`sudo systemctl enable autofs`
+ 
+* Create a directory that will be used to mount your network share:
+
+`sudo mkdir /backups`
+ 
+* Give root ownership of said directory:
+
+`sudo chown root:root /backups`
+ 
+* Set appropriate permissions:
+
+`sudo chmod 600 /backups`
+ 
+## Step 5. Create Authentication File for Network Share
+* Your mount point will require permissions. This step will store the credentials of your network share and be used for mounting of said network share.
+* Create the authentication file:
+
+`sudo touch /etc/auto.backups.auth`
+ 
+* Set the permissions of the file:
+
+`sudo chown root:root /etc/auto.backups.auth && sudo chmod 600 /etc/auto.backups.auth`
+ 
+## Step 6. Populate Authentication File
+* Open your authentication file that was created:
+
+`sudo nano /etc/auto.backups.auth`
+ 
+* Replace the values to match your share/environment:
+
+```
+username=backup_bitwarden
+password=Replace_Password_with_yours
+domain=zackshomelab.com
+```
+ 
+* Save the file
+
+## Step 7. Create AutoFS Mount File
+* Open the following file (it should be empty):
+
+`sudo nano /etc/auto.master.d/backup.autofs`
+ 
+* Paste the following into the file
+
+`/-    /etc/auto.backups   --timeout=300 --ghost`
+ 
+* Save the file
+* Now, we'll need to create the /etc/auto.backups file mentioned above:
+
+`sudo nano /etc/auto.backups`
+
+* Paste the following (you will need to update this to match your environment):
+
+```
+#/backups is the directory we created on our BitWarden server
+#  -fstype=cifs,vers=3.0,rw,credentials=/etc/auto.backups.auth is the protocols we're using to connect to our file server while pointing to the credential file we created earlier
+# ://backups.zackshomelab.com/backups-bitwarden is our remote endpoint to connect to. Our backups will reside here but we'll be able to access said location via the /backups directory we created earlier
+/backups        -fstype=cifs,vers=3.0,rw,credentials=/etc/auto.backups.auth ://backups.zackshomelab.com/backups-bitwarden
+```
+
+* Restart AutoFS:
+
+`sudo systemctl restart autofs`
+ 
+* Validate if the connection worked by creating a test.txt file:
+
+`sudo touch /backups/test.txt`
+ 
+* Open your file server to see if you can see the test.txt file:
+
+![image](https://user-images.githubusercontent.com/107972707/209606017-a9c3c643-e9e5-4903-be62-7e61e4d99342.png)
+
+## Step 8. Create PowerShell Backup Script
+* Create the PowerShell script file by running the following command:
+
+`sudo nano /opt/bitwarden/backup-bitwarden.ps1`
+ 
+* Paste the following PowerShell code found here:
+* Save the file
+
+## Step 9. Create Password File for Encryption
+* The script uses a password file to encrypt the zipped archives. 
+* Create the password file by running this command:
+
+`sudo nano /opt/bitwarden/password_file`
+ 
+* Input the password you'd like to use for encryption and document your password in your BitWarden vault.
+* To test the PowerShell script, run the following command:
+```
+# This will create a full BitWarden Backup using the provided password file, backup location of /backups, with a retention day policy of 14, and with the log file location stored at /opt/bitwarden/backup-bitwarden.log
+
+sudo /usr/bin/pwsh -File "/opt/bitwarden/backup-bitwarden.ps1" -PasswordFile /opt/bitwarden/password_file -FinalBackupLocation /backups -days 14 -All -LogFile /opt/bitwarden/backup-bitwarden.log
+```
+
+* Example output of using the script for me:
+
+![image](https://user-images.githubusercontent.com/107972707/209606111-164b08fd-678e-43ce-a728-db7015c0a871.png)
+
+* Validation of backups being stored on my file server:
+
+![image](https://user-images.githubusercontent.com/107972707/209606132-c5a6f8a8-34e3-4ea1-80a6-e945217b4521.png)
+
+## Step 10. Creating Cronjobs
+* We've validated the success of the backup script working. It's time to create two cronjobs to autonomously create said backups. 
+* Open crontab:
+
+`sudo crontab -e`
+ 
+* Add the following lines:
+ 
+```
+# This line performs a full backup at midnight everyday.
+# Password file location: /opt/bitwarden/password_file
+# Final Backup Location: /backups
+# Retention (days): 14
+# Log file location: /opt/bitwarden/backup-bitwarden.log
+0       0       *       *       *       /usr/bin/pwsh -File "/opt/bitwarden/backup-bitwarden.ps1" -PasswordFile /opt/bitwarden/password_file -FinalBackupLocation /backups -All -days 14 -LogFile /opt/bitwarden/backup-bitwarden.log
+ 
+# This line performs an incremental backup at the top of the hour except for midnight
+# Password file location: /opt/bitwarden/password_file
+# Final Backup Location: /backups
+# Retention (days): 14
+# Log file location: /opt/bitwarden/backup-bitwarden.log
+ 
+0       1-23       *       *       *       /usr/bin/pwsh -File "/opt/bitwarden/backup-bitwarden.ps1" -PasswordFile /opt/bitwarden/password_file -FinalBackupLocation /backups -Incremental -days 14 -LogFile /opt/bitwarden/backup-bitwarden.log
+```
+
+* Example of my crontab:
+
+![image](https://user-images.githubusercontent.com/107972707/209606188-96cc100d-586f-4566-ac14-67af7df5c274.png)
+
+# How-To Automate Software Updates/Upgrades
+## Step 1. Create PowerShell Script
+* This PowerShell script assumes you have the backup-bitwarden.ps1 script up and working.
+* Create the following PowerShell script:
+
+`sudo nano /opt/bitwarden/update-bitwarden.ps1`
+ 
+* Retrieve the PowerShell code from here
+* Paste the code into the script
+* Save the file
+ 
+## Step 2. Add Cronjob
+* To automatically check/apply updates on a weekly basis, follow these steps
+* Open crontab:
+
+`sudo crontab -e`
+ 
+* Add the following line:
+
+```
+# This script will run at 4am Every Sunday
+# Password file location: /opt/bitwarden/password_file
+# Final Backup Location: /backups
+# Log File Location: /opt/bitwarden/update-bitwarden.log
+0       4       *       *       7      /usr/bin/pwsh -File "/opt/bitwarden/update-bitWarden.ps1" -PasswordFile /opt/bitwarden/password_file -FinalBackupLocation /backups -LogFile /opt/bitwarden/update-bitwarden.log
+ 
+•	Examples of the update script working (after you configure the Send-Email function, you would get an email like so upon successful update (these are placeholder values):
+```
+
+* Examples of the update script working (after you configure the Send-Email function, you would get an email like so upon successful update (these are placeholder values):
+
+![image](https://user-images.githubusercontent.com/107972707/209606379-a864dc9f-0b25-4198-81ae-3f77aeb9da5a.png)
+
+# How-To Restore From a Backup
+## Step 1. Create PowerShell Script
+* This PowerShell script assumes you have the backup-bitwarden.ps1 script up and working.
+* Create the following PowerShell script:
+
+`sudo nano /opt/bitwarden/restore-bitwarden.ps1`
+ 
+* Retrieve the PowerShell code from here
+* Paste the code into the script
+* Save the file
+ 
+## Step 2. Run the PowerShell Script
+* In this example, I'll restore from an incremental backup:
+
+`/usr/bin/pwsh -File "/opt/bitwarden/restore-bitwarden.ps1" -PasswordFile /opt/bitwarden/password_file -BackupFile '/backups/BitWardenBackup-2022-12-26_23-24-39.tar.gpg'`
+
+* The output:
+
+![image](https://user-images.githubusercontent.com/107972707/209606462-884f0178-ee9a-48a2-8763-6d1b38c813f1.png)
+
+(Only showing some of the verbose output below):
+
+![image](https://user-images.githubusercontent.com/107972707/209606477-f43c3dd9-9d18-4dd4-8bbe-3656cb8fc227.png)
+
+![image](https://user-images.githubusercontent.com/107972707/209606487-77b82463-489c-4a0e-8a93-ebf4b863c6e7.png)
+
+* Verify if BitWarden is back online:
+
+![image](https://user-images.githubusercontent.com/107972707/209606507-79bcd871-07c7-46e9-87ee-86ba56f2cabd.png)
