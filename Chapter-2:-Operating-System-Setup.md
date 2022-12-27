@@ -142,8 +142,8 @@ Follow your organization's setup process for new VMs or follow the instructions 
 * Set root's password:
 `passwd root`
 
-## Step 2b. Upgrade / Update Packages
-* Let's upgrade/update our OS: `sudo apt-get -y upgrade && sudo apt-get -y update`
+## Step 2b. Update / Upgrade Packages
+* Let's upgrade/update our OS: `sudo apt-get -y update && sudo apt-get -y upgrade`
 * Restart all services and click Ok
 
 ![image](https://user-images.githubusercontent.com/107972707/209596385-2a0179d5-7cec-4433-9d19-2cb2be278e1d.png)
