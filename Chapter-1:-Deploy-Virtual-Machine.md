@@ -1,5 +1,5 @@
 # System Requirements
-Operating System: Ubuntu LTS 22.04
+Operating System: Ubuntu LTS 22.04.1
 HDD: 50GB
 RAM: 4GB
 CPU Cores: 2 (1 after performing all the needed updates/configurations)
