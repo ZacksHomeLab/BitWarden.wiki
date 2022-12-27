@@ -1,6 +1,20 @@
 # Summary of Chapter
 When it comes to new services, I like to summarize the administrative tasks as my documentation can be a bit overwhelming. This chapter will summarize the administrative tasks for BitWarden.
 
+This chapter is broken down into these sections:
+* Software Maintenance
+* * Backups
+* * Updates
+* User Management
+* * How-To Add New Users
+* * How-To Setup Emergency Access
+* * How-To Create a Collection
+* * How-To Add User to Collection
+* Software Management
+* * How-To Setup BitWarden on Mobile Device
+* * How-To Setup BitWarden on Browser
+* * How-To Setup BitWarden on Computer
+
 # Software Maintenance
 ## Backups
 ### How-To Backup BitWarden
