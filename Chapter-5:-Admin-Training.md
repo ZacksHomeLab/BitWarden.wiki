@@ -1,6 +1,61 @@
 # Summary of Chapter
 When it comes to new services, I like to summarize the administrative tasks as my documentation can be a bit overwhelming. This chapter will summarize the administrative tasks for BitWarden.
 
+# Software Maintenance
+## Backups
+### How-To Backup BitWarden
+* These instructions assume you've follwed these instructions in Chapter 4: https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-automate-backups
+* If so, there's a PowerShell script (backup-bitwarden.ps1) that is capable of performing two types of backup processes:
+* * Incremental - Recommended if not performing a software update
+* * All - Recommended if performing a software update
+
+* SSH into your BitWarden server
+* To perform an incremental backup, perform the following command:
+
+```
+# Password file location: /opt/bitwarden/password_file
+# Final Backup Location: /backups
+# Retention (days): 14
+# Log file location: /opt/bitwarden/backup-bitwarden.log
+sudo /usr/bin/pwsh -File "/opt/bitwarden/backup-bitwarden.ps1" -PasswordFile /opt/bitwarden/password_file -FinalBackupLocation /backups -Incremental -days 14 -LogFile /opt/bitwarden/backup-bitwarden.log
+```
+
+* To perform a full backup, execute the following command:
+
+```
+# Password file location: /opt/bitwarden/password_file
+# Final Backup Location: /backups
+# Retention (days): 14
+# Log file location: /opt/bitwarden/backup-bitwarden.log
+ 
+sudo /usr/bin/pwsh -File "/opt/bitwarden/backup-bitwarden.ps1" -PasswordFile /opt/bitwarden/password_file -FinalBackupLocation /backups -All -days 14 -LogFile /opt/bitwarden/backup-bitwarden.log
+```
+
+### How-To Restore from a Backup
+* These instructions assume you've followed added the PowerShell script from Chapter 4: https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-1-create-powershell-script-1
+* SSH into your BitWarden Server
+* Execute the following command:
+
+```
+# Update Password file to your password file's location
+# Update the BackupFile to the location of your backup file
+sudo /usr/bin/pwsh -File "/opt/bitwarden/restore-bitwarden.ps1" -PasswordFile /opt/bitwarden/password_file -BackupFile '/backups/BitWardenBackup-2022-12-26_23-24-39.tar.gpg'
+```
+
+## Updates
+### How-To Update BitWarden
+* These instructions assume you've followed these instructions in Chapter 4: https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-automate-software-updatesupgrades
+* If you followed Chapter 4, you would remember that this is an automated process. However, if an update were to come out on Monday and there's a feature or bug fix that you'd like to implement now, you can perform the following steps to update BitWarden:
+* * SSH into your BitWarden Server
+* * Run the following command to run the PowerShell script to Update Bitwarden:
+
+```
+# Update Password file to your password file's location
+# Update the finalbackuplocation to your server's backup location
+# Update the logfile to the location of this script's logfile
+sudo /usr/bin/pwsh -File "/opt/bitwarden/update-bitwarden.ps1" -PasswordFile /opt/bitwarden/password_file -FinalBackupLocation /backups -LogFile /opt/bitwarden/update-bitwarden.log
+```
+
 # User Management
 ## How-To Add New Users
 The scenario assumes you need to adjust the number of licenses. You may set a predefined number of users per month, but I tend to save costs as much as I can by updating our licenses as we need to. 
