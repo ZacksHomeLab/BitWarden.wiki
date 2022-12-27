@@ -16,6 +16,7 @@ This chapter is broken down into these sections:
 * * How-To Access a Password
 * * How-To Update a Password
 * * How-To Move a Password to Collection
+* * How-To Share a Password or File
 
 * Advanced Password Management Tutorials
 * * How-To Prioritize Logins
@@ -404,3 +405,39 @@ Emergency access is for if you were to forget your master password, we'll be abl
 * * Click Sync vault now:
 
 ![image](https://user-images.githubusercontent.com/107972707/209724782-76ba8d63-448d-4540-9aae-8b0116e8bd19.png)
+
+## How-To Share a Password or File
+* Let's say you need to share a login with someone, but they don't have access to the login via BitWarden (e.g., the login resides in your personal vault). 
+* BitWarden comes with a 'Send' feature which allows you to securely share credentials or files between other individuals in your organization, regardless if they have a BitWarden account or not. 
+* Open the BitWarden Browser Extension and select Send at the bottom:
+
+![image](https://user-images.githubusercontent.com/107972707/209727641-db6db336-53f2-4ac6-ae95-3b588eea1282.png)
+
+* Click the + in the top-right to start a new Send:
+
+![image](https://user-images.githubusercontent.com/107972707/209727774-1c4b4e1d-8d00-47a8-9ad5-a3e7425fea2d.png)
+
+* * Give the Send a Name (In my example, I'll be sharing my fake Amazon credentials, so I'll name it Amazon)
+* * What type of Send is this? Select Text
+* * Text: Since this is login credentials, I'll input the username & password for my fake Amazon account, like so:
+
+![image](https://user-images.githubusercontent.com/107972707/209728016-28248d9c-1917-4476-9be4-4926291b4797.png)
+
+* * Hide this Send's text by default: CHECK
+* * Copy this Send's link to clipboard upon save: CHECK
+
+![image](https://user-images.githubusercontent.com/107972707/209728058-bd637385-a343-4d76-b138-6cc71dc84022.png)
+
+* * Click Options
+* * Expiration Date: If you're sharing a password, try to select the lowest possible expiration time (e.g., 1 hour)
+* * Maximum Access Count: 1
+* Click Save
+
+![image](https://user-images.githubusercontent.com/107972707/209728229-308cbdb9-c743-4e5e-a555-bf492762229f.png)
+
+* Upon Save, if you Checked 'Copy this Send's link to clipboard upon save', you should be pass on the URL to the person who requires access to said Send (e.g., pasting the URL to an individual in Microsoft Teams, Email, etc.)
+
+* Example of me opening the Link and clicking Toggle Visibility to view the shared login:
+
+![image](https://user-images.githubusercontent.com/107972707/209728786-df680d50-b767-40ea-b675-c7985c38eec3.png)
+
