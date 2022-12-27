@@ -358,3 +358,95 @@ Step 12b. Add SMTP to BitWarden
 * Restart BitWarden:
 
 `bash /opt/bitwarden/bitwarden.sh restart`
+
+# Step 14. Promote Self-Hosted BitWarden Account to Admin
+* Now, you'll need to elevate your newly created BitWarden account as the Organization Admin.
+* SSH back into your BitWarden server if you have not done so already and switch to the BitWarden service account:
+
+`sudo su bitwarden`
+ 
+* Open the BitWarden Global Environment file:
+
+`nano /opt/bitwarden/bwdata/env/global.override.env`
+
+* To add our newly created BitWarden account as an admin, we'll need to adjust the adminSettings__admins= line, like so:
+
+```
+# Replace zack@zackshomelab.com with the email address of the account you just created
+adminSettings__admins=zack@zackshomelab.com
+ 
+# Note, if you want to have multiple admins, you would use commas in between email addresses like so:
+adminSettings__admins=zack@zackshomelab.com,example2@zackshomelab.com
+```
+
+* Save the file
+* Restart BitWarden:
+
+`bash /opt/bitwarden/bitwarden.sh restart`
+ 
+* Once BitWarden has restarted, browse to the admin panel (replace example.com with your domain): https://bitwarden.example.com/
+* Log out of BitWarden if you were logged in before the restart
+* Once logged out, go to https://bitwarden.example.com/admin (replace example.com with your domain)
+* If you've configured SMTP (see Step 12), input your newly promoted admin account's email address and click Continue:
+
+![image](https://user-images.githubusercontent.com/107972707/209604061-a691113f-3bc8-42aa-b8d4-425ee00250cc.png)
+
+* Verify your email:
+
+![image](https://user-images.githubusercontent.com/107972707/209604086-2b27082f-a4f0-438e-9b72-92b11a4cf61d.png)
+
+• You should be taken to the Admin Dashboard like so:
+
+![image](https://user-images.githubusercontent.com/107972707/209604113-5c631c9b-d9ae-453b-a68a-5dafb8827621.png)
+
+# Step 15. Verify Self-Hosted BitWarden Account's Email
+* Now that you are an admin, we'll need to verify your BitWarden account's email address for its personal vault
+* Login to your Self-Hosted BitWarden Instance: https://bitwarden.example.com/ (replace example.com with your domain)
+* Click Verify Email:
+
+![image](https://user-images.githubusercontent.com/107972707/209604185-2bf6dcf6-0eaf-4b8a-84f3-52b6967e6a38.png)
+
+* Go to your email and click the pretty blue button:
+
+![image](https://user-images.githubusercontent.com/107972707/209604202-7dc71a52-7803-4e46-8472-cd2dba638e27.png)
+
+* Login
+
+# Step 16. Import Organization's License File
+•	In Step 6 of this chapter we created our organization. We'll need to add our organization to our self-hosted BitWarden. This will require us to download our subscription file from our online BitWarden account. This can be done by following:
+** Browse to the online BitWarden vault: https://vault.bitwarden.com/
+** Login with your account you created in Step 6
+** Click Organizations upon login:
+
+![image](https://user-images.githubusercontent.com/107972707/209604324-bf76ca16-73e5-4968-8b20-228f85747b8f.png)
+
+* Click Billing - Subscription:
+
+![image](https://user-images.githubusercontent.com/107972707/209604363-6e8e77c7-b61e-4168-b18f-6795dc97aae8.png)
+
+* Under Self-hosting, download the license:
+
+![image](https://user-images.githubusercontent.com/107972707/209604389-18afcc17-f2ee-4e01-a0ad-0365668aefe2.png)
+
+* Enter your installation ID from Step 7 (NOTE: if you forgot it, you can view your installation ID by opening the global environment variables on your server /opt/bitwarden/bwdata/env/global.override.env)
+* Once downloaded, login to your self-hosted BitWarden instance (https://bitwarden.example.com/ (replace example.com with your domain))
+* Once logged-in, click New Organization on the left-hand side:
+
+![image](https://user-images.githubusercontent.com/107972707/209604432-33378767-fdc4-4784-a248-f59eef7deb16.png)
+
+* Upload your downloaded license file from earlier and click Submit:
+
+![image](https://user-images.githubusercontent.com/107972707/209604448-1451985d-7c37-4d62-8ef0-65574901926d.png)
+
+* The organization you created in Step 6 should now reside on your Self-Hosted Server:
+
+![image](https://user-images.githubusercontent.com/107972707/209604498-ec64dd0f-972f-4aff-9f3a-8431d8d14cd1.png)
+
+* And there you have it! You have now deployed a Self-Hosted Bitwarden Instance!
+* The next chapter is demonstrating how to automatically maintain BitWarden. These instructions include:
+** How-To Automate SSL Renewal
+** How-To Automate Backups
+** How-To Automate Software Updates/Upgrades
+** How-To Restore from Backups
+
+# Proceed to Chapter 4
