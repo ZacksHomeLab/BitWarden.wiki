@@ -308,7 +308,7 @@ sudo /usr/bin/pwsh -File "/opt/bitwarden/backup-bitwarden.ps1" -PasswordFile /op
 # Password file location: /opt/bitwarden/password_file
 # Final Backup Location: /backups
 # Log File Location: /opt/bitwarden/update-bitwarden.log
-0       4       *       *       7      /usr/bin/pwsh -File "/opt/bitwarden/update-bitWarden.ps1" -PasswordFile /opt/bitwarden/password_file -FinalBackupLocation /backups -LogFile /opt/bitwarden/update-bitwarden.log
+0       4       *       *       7      /usr/bin/pwsh -File "/opt/bitwarden/update-bitwarden.ps1" -PasswordFile /opt/bitwarden/password_file -FinalBackupLocation /backups -LogFile /opt/bitwarden/update-bitwarden.log
 ```
 
 * Examples of the update script working (after you configure the Send-Email function, you would get an email like so upon successful update (these are placeholder values):
