@@ -31,7 +31,7 @@ BitWarden is an application that allows you to store sensitive information, such
 Once your setup in BitWarden, you'll notice a section called 'Collections'. Collections are Organization-Wide items. Each person will be assigned to their appropriate collection, and you are able to share said items others that are also assigned to the same collection. It's kind of like a File Server as each department has their own section to share files. It's the same concept but with secure information!
 
 ## Who can see my passwords?
-This answer is dependent on 'where' the password is saved. Upon saving a password, you are given an option if you would like to save the password into your personal vault or into a collection. If the password is saved in your password vault, NOBODY can see it, not even IT. If you save the password in a collection, everyone who has access to that collection can see said password.
+This answer is dependent on 'where' the password is saved. Upon saving a password, you are given an option if you would like to save the password into your personal vault or into a collection. If the password is saved in your personal vault, NOBODY can see it, not even IT. If you save the password in a collection, everyone who has access to that collection can see said password.
 
 # Access Management Tutorials
 ## How-To Access BitWarden
