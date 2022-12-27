@@ -69,8 +69,9 @@ Follow your organization's setup process for new VMs or follow the instructions 
 # Chapter 5: Admin Training
 This chapter is broken down into these sections:
 * Software Maintenance
-* * Backups
-* * Updates
+* * How-To Backup BitWarden
+* * How-To Restore from a Backup
+* * How-To Update BitWarden
 * User Management
 * * How-To Add New Users
 * * How-To Setup Emergency Access
