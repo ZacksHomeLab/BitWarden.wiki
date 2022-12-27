@@ -1,8 +1,12 @@
 # High-Level Steps:
-* How-To Automate SSL Renewal
-* How-To Automate Backups
+* How-To Automate SSL Renewal 
+(Link to Script: https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/bitwarden_cert_renewal.sh)
+* How-To Automate Backups 
+(Link to script: https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/backup-bitwarden.ps1)
 * How-To Automate Software Updates/Upgrades
-* How-To Restore From Backups
+(Link to Script: https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/update-bitwarden.ps1)
+* How-To Restore from Backups
+(Link to Script: https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/restore-bitwarden.ps1)
 
 # How-To Automate SSL Renewal:
 * This will vary upon your organization/environment but if you were using Let's Encrypt with an ACME Challenger like myself, you would follow these instructions.
@@ -15,7 +19,7 @@
 
 `sudo nano /opt/bitwarden/bitwarden_cert_renewal.sh`
  
-* Copy the contents of the shell script linked here:
+* Copy the contents of the shell script linked here: https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/bitwarden_cert_renewal.sh
 * Make the necessary adjustments mentioned earlier.
 * Example of me tweaking the script for my environment:
 
@@ -230,7 +234,7 @@ domain=zackshomelab.com
 
 `sudo nano /opt/bitwarden/backup-bitwarden.ps1`
  
-* Paste the following PowerShell code found here:
+* Paste the following PowerShell code found here: https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/backup-bitwarden.ps1
 * Save the file
 
 ## Step 9. Create Password File for Encryption
@@ -291,7 +295,7 @@ sudo /usr/bin/pwsh -File "/opt/bitwarden/backup-bitwarden.ps1" -PasswordFile /op
 
 `sudo nano /opt/bitwarden/update-bitwarden.ps1`
  
-* Retrieve the PowerShell code from here
+* Retrieve the PowerShell code from here: https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/update-bitwarden.ps1
 * Paste the code into the script
 * Save the file
  
@@ -309,8 +313,6 @@ sudo /usr/bin/pwsh -File "/opt/bitwarden/backup-bitwarden.ps1" -PasswordFile /op
 # Final Backup Location: /backups
 # Log File Location: /opt/bitwarden/update-bitwarden.log
 0       4       *       *       7      /usr/bin/pwsh -File "/opt/bitwarden/update-bitWarden.ps1" -PasswordFile /opt/bitwarden/password_file -FinalBackupLocation /backups -LogFile /opt/bitwarden/update-bitwarden.log
- 
-•	Examples of the update script working (after you configure the Send-Email function, you would get an email like so upon successful update (these are placeholder values):
 ```
 
 * Examples of the update script working (after you configure the Send-Email function, you would get an email like so upon successful update (these are placeholder values):
@@ -324,7 +326,7 @@ sudo /usr/bin/pwsh -File "/opt/bitwarden/backup-bitwarden.ps1" -PasswordFile /op
 
 `sudo nano /opt/bitwarden/restore-bitwarden.ps1`
  
-* Retrieve the PowerShell code from here
+* Retrieve the PowerShell code from here: https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/restore-bitwarden.ps1
 * Paste the code into the script
 * Save the file
  
