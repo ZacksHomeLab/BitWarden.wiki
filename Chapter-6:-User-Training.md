@@ -247,4 +247,93 @@ Emergency access is for if you were to forget your master password, we'll be abl
 ![image](https://user-images.githubusercontent.com/107972707/209722727-795d9267-c78e-4ec9-9922-1fab621f1ba4.png)
 
 ## How-To Update a Password
+### Example 1: How-To Update a Password via Browser Extension
+* Let's say you need to update a login within the BitWarden Browser Extension. I'll be using my Amazon Account for this example.
+* This assumes I've selected 'Reset Password' via Amazon's website and I'm going through the process of generating a new password for my account.
+* Open the Browser Extension and search for the login you'd like to update (in my example, I'll be searching for my Amazon login):
+
+![image](https://user-images.githubusercontent.com/107972707/209724336-78ea12a5-47cd-493c-bfa9-1dfc4ae61306.png)
+
+* Click the Login to open it. Once opened, click Edit in the top-right:
+
+![image](https://user-images.githubusercontent.com/107972707/209724371-168664a0-b8d6-4376-ad8a-65cb4daba5b4.png)
+
+* Now, you may update the username, password, notes, or whatever is required to be updated. In my example, I want to update the password. So, I'll click the generate password button like so:
+
+![image](https://user-images.githubusercontent.com/107972707/209724444-f100d0c8-aad7-4780-9399-51c2cf286e74.png)
+
+* It will ask me if I want to overwrite the password, and yes I do!:
+
+![image](https://user-images.githubusercontent.com/107972707/209724493-0194bc21-1025-4322-8892-634b911dc38e.png)
+
+* Upon open, the password will be automatically generated. I'll click Select to update the password:
+
+![image](https://user-images.githubusercontent.com/107972707/209724592-64a731e7-fa2d-462f-b86e-9c030c44ff2e.png)
+
+* Click Save in the top-right to save your changes:
+
+![image](https://user-images.githubusercontent.com/107972707/209724623-664cc8ab-3a60-4598-98f4-dd749e028ae0.png)
+
+* NOTE: if someone wants to access the password immediately after you updated the login, the person will need to resync their BitWarden application. Which can be done by performing these steps:
+* * Open the BitWarden Browser Extension and click Settings in the bottom-right:
+
+![image](https://user-images.githubusercontent.com/107972707/209724736-0523e134-5bf3-4071-9600-03631fc7802a.png)
+
+* * Click Sync:
+
+![image](https://user-images.githubusercontent.com/107972707/209724764-dc349174-f0e9-4920-af11-8869139d6de1.png)
+
+* * Click Sync vault now:
+
+![image](https://user-images.githubusercontent.com/107972707/209724782-76ba8d63-448d-4540-9aae-8b0116e8bd19.png)
+
+### Example 2: How-To Update a Password via Web Vault
+* Let's say you need to update a login within the BitWarden Web Vault. I'll be using my Amazon Account for this example.
+* This assumes I've selected 'Reset Password' via Amazon's website and I'm going through the process of generating a new password for my account.
+* Browse to our Web Vault: https://bitwarden.example.com (replace example.com with your domain)
+* Sign-in with your BitWarden Username & Master Password:
+
+![image](https://user-images.githubusercontent.com/107972707/209720421-f49617bc-368c-4aad-b629-7cd53e811d11.png)
+
+* You may need to input your two-factor code if prompted: 
+
+![image](https://user-images.githubusercontent.com/107972707/209720530-fdaa6822-963f-41c2-86c7-238546cbc078.png)
+
+* Once signed-in, search for the login you'd like to update on the left-hand side (in my example, I want to update my Amazon account):
+
+![image](https://user-images.githubusercontent.com/107972707/209724971-bb36b48e-5393-4410-95af-42d16e1ae666.png)
+
+* Click the Login to Edit it:
+
+![image](https://user-images.githubusercontent.com/107972707/209725038-afbd3aba-06a0-42bd-8a75-2b8e2cdcaae5.png)
+
+* Now, you may update the username, password, notes, or whatever is required to be updated. In my example, I want to update the password. So, I'll click the generate password button like so:
+
+![image](https://user-images.githubusercontent.com/107972707/209725082-2892939b-abf9-423f-ac56-bc0cadf7aa89.png)
+
+* It will ask me if I want to overwrite the password, and yes I do!:
+
+![image](https://user-images.githubusercontent.com/107972707/209725103-33b39e83-a24f-40ad-9546-bfe27cf621d2.png)
+
+* Again, these instructions assume I have clicked 'Reset Password' on Amazon's website. So, I'll need to copy this password from BitWarden's Web Vault and input it on Amazon's Reset Password website. I copy the password by pressing the Copy Password button, like so:
+
+![image](https://user-images.githubusercontent.com/107972707/209725234-f691098b-7a1d-480a-9cbf-cfdc596d998e.png)
+
+* Once I've updated my Password on Amazon's website, I can confidently click 'Save' on BitWarden's Web Vault:
+
+![image](https://user-images.githubusercontent.com/107972707/209725286-d1081de3-b0f8-4958-b0e6-043b3c51c072.png)
+
+* NOTE: if someone wants to access the password immediately after you updated the login, the person will need to resync their BitWarden application. Which can be done by performing these steps:
+* * Open the BitWarden Browser Extension and click Settings in the bottom-right:
+
+![image](https://user-images.githubusercontent.com/107972707/209724736-0523e134-5bf3-4071-9600-03631fc7802a.png)
+
+* * Click Sync:
+
+![image](https://user-images.githubusercontent.com/107972707/209724764-dc349174-f0e9-4920-af11-8869139d6de1.png)
+
+* * Click Sync vault now:
+
+![image](https://user-images.githubusercontent.com/107972707/209724782-76ba8d63-448d-4540-9aae-8b0116e8bd19.png)
+
 ## How-To Share a Password
