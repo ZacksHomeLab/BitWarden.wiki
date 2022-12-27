@@ -1,12 +1,8 @@
 # High-Level Steps:
-* How-To Automate SSL Renewal 
-(Link to Script: https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/bitwarden_cert_renewal.sh)
-* How-To Automate Backups 
-(Link to script: https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/backup-bitwarden.ps1)
-* How-To Automate Software Updates/Upgrades
-(Link to Script: https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/update-bitwarden.ps1)
-* How-To Restore from Backups
-(Link to Script: https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/restore-bitwarden.ps1)
+* How-To Automate SSL Renewal [(Link to Script)](https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/bitwarden_cert_renewal.sh)
+* How-To Automate Backups [(Link to Script)](https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/backup-bitwarden.ps1)
+* How-To Automate Software Updates/Upgrades [(Link to Script)](https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/update-bitwarden.ps1)
+* How-To Restore from Backups [(Link to Script)](https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/restore-bitwarden.ps1)
 
 # How-To Automate SSL Renewal:
 * This will vary upon your organization/environment but if you were using Let's Encrypt with an ACME Challenger like myself, you would follow these instructions.
