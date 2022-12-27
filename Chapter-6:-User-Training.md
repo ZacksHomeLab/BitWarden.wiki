@@ -15,7 +15,7 @@ This chapter is broken down into these sections:
 * * How-To Save a Password
 * * How-To Access a Password
 * * How-To Update a Password
-* * How-To Share a Password
+* * How-To Move a Password to Collection
 
 * Advanced Password Management Tutorials
 * * How-To Prioritize Logins
@@ -336,4 +336,71 @@ Emergency access is for if you were to forget your master password, we'll be abl
 
 ![image](https://user-images.githubusercontent.com/107972707/209724782-76ba8d63-448d-4540-9aae-8b0116e8bd19.png)
 
-## How-To Share a Password
+## How-To Move a Password to Collection
+### Example 1. How-To Move a Password to Collection via Browser Extension
+* Let's say you accidently saved a password to your personal vault, but you meant to save it into your department's collection. How do you fix that?
+* Open your BitWarden Browser Extension and search for the login that requires moving (I'm using my Amazon Account as an example): 
+
+![image](https://user-images.githubusercontent.com/107972707/209725756-be0f9deb-1a58-4458-a607-2b39ad07dd2b.png)
+
+* Click the Login to open it
+* Once opened, scroll and select 'Move to organization':
+
+![image](https://user-images.githubusercontent.com/107972707/209725828-83d3663c-3130-46ff-b1e2-537227bc13d3.png)
+
+* Select the Collection this login will be affiliated with (In my example, I want to share this login with IT):
+
+![image](https://user-images.githubusercontent.com/107972707/209725869-5ec33a35-c876-440b-bf6f-22ed1a0da7bd.png)
+
+* Click Move:
+
+![image](https://user-images.githubusercontent.com/107972707/209725901-aa5245a5-df16-4856-b147-805ade53380a.png)
+
+* NOTE: if someone wants to access the login immediately after you moved the login, the person will need to resync their BitWarden application. Which can be done by performing these steps:
+* * Open the BitWarden Browser Extension and click Settings in the bottom-right:
+
+![image](https://user-images.githubusercontent.com/107972707/209724736-0523e134-5bf3-4071-9600-03631fc7802a.png)
+
+* * Click Sync:
+
+![image](https://user-images.githubusercontent.com/107972707/209724764-dc349174-f0e9-4920-af11-8869139d6de1.png)
+
+* * Click Sync vault now:
+
+![image](https://user-images.githubusercontent.com/107972707/209724782-76ba8d63-448d-4540-9aae-8b0116e8bd19.png)
+
+### Example 2. How-To Move a Password to Collection via Web Vault
+* Let's say you accidently saved a password to your personal vault, but you meant to save it into your department's collection. How do you fix that?
+* Browse to our Web Vault: https://bitwarden.example.com (replace example.com with your domain)
+* Sign-in with your BitWarden Username & Master Password:
+
+![image](https://user-images.githubusercontent.com/107972707/209720421-f49617bc-368c-4aad-b629-7cd53e811d11.png)
+
+* You may need to input your two-factor code if prompted: 
+
+![image](https://user-images.githubusercontent.com/107972707/209720530-fdaa6822-963f-41c2-86c7-238546cbc078.png)
+
+* Once signed-in, search for the login you'd like to move to collection on the left-hand side (in my example, I want to move my Amazon account):
+
+![image](https://user-images.githubusercontent.com/107972707/209724971-bb36b48e-5393-4410-95af-42d16e1ae666.png)
+
+* Once you've found your login, on the right-hand side of said login, select Move to Organization, like so:
+
+![image](https://user-images.githubusercontent.com/107972707/209726348-19cf7448-d6d1-4779-8f35-7e1da0e298ff.png)
+
+* Select the Collection this login will be affiliated with (In my example, I want to share this login with IT), and click Save:
+
+![image](https://user-images.githubusercontent.com/107972707/209726417-27d0a1fe-374e-4689-8a9e-567d09e78d24.png)
+
+* NOTE: if someone wants to access the login immediately after you moved the login, the person will need to resync their BitWarden application. Which can be done by performing these steps:
+* * Open the BitWarden Browser Extension and click Settings in the bottom-right:
+
+![image](https://user-images.githubusercontent.com/107972707/209724736-0523e134-5bf3-4071-9600-03631fc7802a.png)
+
+* * Click Sync:
+
+![image](https://user-images.githubusercontent.com/107972707/209724764-dc349174-f0e9-4920-af11-8869139d6de1.png)
+
+* * Click Sync vault now:
+
+![image](https://user-images.githubusercontent.com/107972707/209724782-76ba8d63-448d-4540-9aae-8b0116e8bd19.png)
