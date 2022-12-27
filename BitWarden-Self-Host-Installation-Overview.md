@@ -3,14 +3,10 @@ Hello!
 This page will demonstrate the high-level steps for each chapter. 
 
 # Chapter 1: Deploy Virtual Machine
-## System Requirements
-* Operating System: Ubuntu LTS 22.04
-* HDD: 50GB
-* RAM: 4GB
-* CPU Cores: 2 (1 after performing all the needed updates/configurations)
 ## High Level Steps:
 * Create Virtual Machine
 * Update VM Core Count
+* Proceed to Chapter 2
 
 # Chapter 2: Operating System Setup
 ## High Level Steps:
