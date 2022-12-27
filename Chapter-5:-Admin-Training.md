@@ -187,6 +187,102 @@ The scenario assumes you need to adjust the number of licenses. You may set a pr
 
 ![image](https://user-images.githubusercontent.com/107972707/209694372-cb6e0f6c-38f5-4a30-951a-01cc3b6e54b8.png)
 
+# Software Management
+* this section is for individuals who need to aid end-users in deploying software to their devices (e.g., computers, phones, etc).
+* Yes, you can do this with an MDM but some of us work on little to zero budgets.
+## How-To Setup BitWarden on Mobile Device
+### Step 1. Download BitWarden App from App Store
+* Download BitWarden from their device's App Store
+### Step 2. Configure Settings for Self-Hosted Instance
+* Once installed, open the App
+* You cannot take screenshots within the application, which is unfortunate. Anyways, click the gear icon in the top-right corner
+* Server URL: https://bitwarden.example.com (replace example.com with your domain)
+* Click Save
+### Step 3. Login
+* Once settings have been updated, have the end-user input their email address & Master Password
+* Upon sign-in, if they have 2FA enabled, they'll need to go through that process. 
 
+## How-To Setup BitWarden on Browser
+* You can implement extensions through Group Policy, but I will assume that is not the case for everyone
+### Step 1. Download BitWarden Browser Extension
+* Dependent on your browser, install the BitWarden extension based on your browser's web store:
 
+![image](https://user-images.githubusercontent.com/107972707/209696404-d340ee37-a3eb-4c6c-8440-737fe287348b.png)
+
+* Click Add Extension:
+
+![image](https://user-images.githubusercontent.com/107972707/209696434-52831c26-fca2-4174-8c78-642436500832.png)
+
+### Step 2. Configure Settings for Self-Hosted Instance
+* Once installed, open the extension and click Settings:
+
+![image](https://user-images.githubusercontent.com/107972707/209696572-01742fb9-5740-4828-b567-bf7cfce00bf7.png)
+
+* Input your self-hosted URL and click Save: 
+
+![image](https://user-images.githubusercontent.com/107972707/209696629-474507ed-926a-4635-9e17-91172a9e4af5.png)
+
+### Step 3. Login
+* Input your Email Address and click Continue:
+
+![image](https://user-images.githubusercontent.com/107972707/209696711-48bb911f-3ad8-495a-98e1-61aaedc15252.png)
+
+* Input your master password and click Log in:
+
+![image](https://user-images.githubusercontent.com/107972707/209696771-3db3d413-04e9-4697-8827-d4d613965c4e.png)
+
+* If you/they have 2FA enabled, you will be prompt to do that now. In my case, it's asking if I would like to open the popup in a new window, I'm clicking Yes as it will close on me if I were to check my email:
+
+![image](https://user-images.githubusercontent.com/107972707/209696884-002e1605-5430-428b-abaa-8950f4493957.png)
+
+* I'll need to open my email to retrieve my 6 digit code. Once inputted, select Remember me and Continue:
+
+![image](https://user-images.githubusercontent.com/107972707/209697173-b62084a0-73cf-417a-8869-031eff9052fe.png)
+
+* Success!:
+
+![image](https://user-images.githubusercontent.com/107972707/209697275-e329468d-ef5f-4cdd-989f-4d7a0419c61c.png)
+
+## How-To Setup BitWarden on Computer
+* Yes, this can also be automated via GPO, MDM, etc. I'll be demonstrating the manual process. 
+* Dependent on the individual, they may want to use the Desktop version of the software as some people are familiar using desktop applications for password managers (e.g., KeePass). 
+### Step 1. Install the App
+* Download the desktop application here: https://bitwarden.com/download/
+* Select your OS:
+
+![image](https://user-images.githubusercontent.com/107972707/209697523-46480723-137c-489e-99e8-ba4fff49440e.png)
+
+* Open the installer and click Install (IIRC it may not require admin privileges if you install only for the current user):
+
+![image](https://user-images.githubusercontent.com/107972707/209697582-78ede204-471f-4539-aa5d-535ac9cb947a.png)
+
+* Check Run BitWarden and select Finish:
+
+![image](https://user-images.githubusercontent.com/107972707/209697676-38ada149-6ae0-4c28-94e0-fed0061dd1a5.png)
+
+### Step 2. Configure Settings for Self-Hosted Instance
+* Once the app is open, click Settings in the top-left corner:
+
+![image](https://user-images.githubusercontent.com/107972707/209697772-1032a479-82ef-4a36-9b65-3ab3d66b6a55.png)
+
+* Input your self-hosted URL: https://bitwarden.example.com (replace example.com with your domain):
+
+![image](https://user-images.githubusercontent.com/107972707/209697839-f03aab49-7bf0-4982-8123-671d3814a607.png)
+
+### Step 3. Login
+* Input email address, Check Remember email, and click Continue:
+
+![image](https://user-images.githubusercontent.com/107972707/209698050-caac200f-26d8-417e-915b-427b13ab02aa.png)
+
+* Input Master Password and click Log in:
+
+![image](https://user-images.githubusercontent.com/107972707/209698099-12db8f81-0471-4f5e-8952-a5c587ceccb2.png)
+
+* If you/they have 2FA enabled, they'll need to access said 2FA method. In my case, I'll need to access my email to grab the 6-digit code:
+
+![image](https://user-images.githubusercontent.com/107972707/209698236-30b64080-0efa-4271-8921-4849a050b43e.png)
+
+* Success!:
+
+![image](https://user-images.githubusercontent.com/107972707/209698252-6acd7f18-876f-4083-bcf7-3f9bdf6f7226.png)
 
