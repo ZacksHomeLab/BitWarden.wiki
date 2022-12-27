@@ -3,8 +3,9 @@ When it comes to new services, I like to summarize the administrative tasks as m
 
 This chapter is broken down into these sections:
 * Software Maintenance
-* * Backups
-* * Updates
+* * How-To Backup BitWarden
+* * How-To Restore from a Backup
+* * How-To Update BitWarden
 * User Management
 * * How-To Add New Users
 * * How-To Setup Emergency Access
@@ -16,8 +17,7 @@ This chapter is broken down into these sections:
 * * How-To Setup BitWarden on Computer
 
 # Software Maintenance
-## Backups
-### How-To Backup BitWarden
+## How-To Backup BitWarden
 * These instructions assume you've follwed these instructions in Chapter 4: https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-automate-backups
 * If so, there's a PowerShell script (backup-bitwarden.ps1) that is capable of performing two types of backup processes:
 * * Incremental - Recommended if not performing a software update
@@ -45,7 +45,7 @@ sudo /usr/bin/pwsh -File "/opt/bitwarden/backup-bitwarden.ps1" -PasswordFile /op
 sudo /usr/bin/pwsh -File "/opt/bitwarden/backup-bitwarden.ps1" -PasswordFile /opt/bitwarden/password_file -FinalBackupLocation /backups -All -days 14 -LogFile /opt/bitwarden/backup-bitwarden.log
 ```
 
-### How-To Restore from a Backup
+## How-To Restore from a Backup
 * These instructions assume you've followed added the PowerShell script from Chapter 4: https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-1-create-powershell-script-1
 * SSH into your BitWarden Server
 * Execute the following command:
@@ -56,8 +56,7 @@ sudo /usr/bin/pwsh -File "/opt/bitwarden/backup-bitwarden.ps1" -PasswordFile /op
 sudo /usr/bin/pwsh -File "/opt/bitwarden/restore-bitwarden.ps1" -PasswordFile /opt/bitwarden/password_file -BackupFile '/backups/BitWardenBackup-2022-12-26_23-24-39.tar.gpg'
 ```
 
-## Updates
-### How-To Update BitWarden
+## How-To Update BitWarden
 * These instructions assume you've followed these instructions in Chapter 4: https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-automate-software-updatesupgrades
 * If you followed Chapter 4, you would remember that this is an automated process. However, if an update were to come out on Monday and there's a feature or bug fix that you'd like to implement now, you can perform the following steps to update BitWarden:
 * * SSH into your BitWarden Server
