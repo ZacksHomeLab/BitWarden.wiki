@@ -83,4 +83,24 @@ This chapter is broken down into these sections:
 * * How-To Setup BitWarden on Computer
 
 # Chapter 6: User Training
-I'll need to adjust my documentation, but this should be here soon.
+This chapter is broken down into these sections:
+* About BitWarden
+* * What is BitWarden?
+* * What are Collections?
+* * Who can see my passwords?
+
+* Access Management Tutorials
+* * How-To Access BitWarden
+* * How-To Setup Emergency Access
+
+* Password Management Tutorials
+* * How-To Save a Password
+* * How-To Access a Password
+* * How-To Update a Password
+* * How-To Move a Password to Collection
+* * How-To Share a Password or File
+
+* Advanced Password Management Tutorials
+* * How-To Prioritize Logins
+* * How-To Enable Autofill on Page Load
+* * How-To Utilize Custom Fields
