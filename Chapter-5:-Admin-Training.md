@@ -221,7 +221,7 @@ The scenario assumes you need to adjust the number of licenses. You may set a pr
 ## How-To Setup Emergency Access
 * In case an employee was hit by a bus, or is no longer with the company. Emergency access will need to be configured if they have two-factor deployed. You WILL NOT have access to their passwords if two-factor is enabled. Emergency access is a way to bypass that. 
 * I'll be demonstrating how to setup emergency access from the end-user's POV
-* Log into BitWarden: https://bitwarden.example.com
+* Log into BitWarden: https://bitwarden.example.com (replace example.com with your domain)
 * Click the User Profile icon in the top-right and select Account Settings:
 
 ![image](https://user-images.githubusercontent.com/107972707/209693799-37159fa2-e881-427b-b2db-a33ea6370ed2.png)
