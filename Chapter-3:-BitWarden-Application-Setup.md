@@ -1,4 +1,4 @@
-## High-Level Steps:
+# High-Level Steps:
 * Configure On-Premises DNS
 * Install Docker & Docker Compose
 * Create BitWarden Service Account
@@ -25,14 +25,14 @@
 
 ![image](https://user-images.githubusercontent.com/107972707/209599997-a780a7f4-aab0-4ff6-9693-fd90ca3fb078.png)
 
-#Step 2. Install Docker & Docker Compose
+# Step 2. Install Docker & Docker Compose
 (These instructions are based off of Docker's documentation: https://docs.docker.com/engine/install/ubuntu/)
-##Step 2a. Uninstall Old Version
+## Step 2a. Uninstall Old Version
 * Uninstall older versions of docker:
 
 `sudo apt-get -y remove docker docker-engine docker.io containerd runc`
 
-##Step 2b. Install using the repository
+## Step 2b. Install using the repository
 1. Update the apt package index and install packages to allow apt to use a repository over HTTPS:
 
 ```
