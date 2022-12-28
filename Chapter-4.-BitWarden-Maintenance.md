@@ -241,7 +241,15 @@ domain=zackshomelab.com
 `sudo nano /opt/bitwarden/password_file`
  
 * Input the password you'd like to use for encryption and document your password in your BitWarden vault.
-* To test the PowerShell script, run the following command:
+* Save the file
+* Set the appropriate permissions for said file:
+
+```
+sudo chown root:root /opt/bitwarden/password_file
+sudo chmod 600 /opt/bitwarden/password_file
+```
+
+* Now that we have our password file, let's put it to use by testing the PowerShell script, run the following command:
 ```
 # This will create a full BitWarden Backup using the provided password file, backup location of /backups, with a retention day policy of 14, and with the log file location stored at /opt/bitwarden/backup-bitwarden.log
 
