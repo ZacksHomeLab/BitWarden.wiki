@@ -19,7 +19,7 @@ This chapter is broken down into these sections:
 * * How-To Share a Password or File
 
 * Advanced Password Management Tutorials
-* * How-To Prioritize Logins
+* * How-To Fix BitWarden Providing the Wrong Account
 * * How-To Enable Autofill on Page Load
 * * How-To Utilize Custom Fields
 
@@ -442,8 +442,43 @@ Emergency access is for if you were to forget your master password, we'll be abl
 ![image](https://user-images.githubusercontent.com/107972707/209728786-df680d50-b767-40ea-b675-c7985c38eec3.png)
 
 # Advanced Password Management Tutorials
-## How-To Prioritize Logins
-*  
+## How-To Fix BitWarden Providing the Wrong Account
+* When it comes to working for a company, it's common to have logins for multiple services, like so:
+* * https://bitwarden.example.com
+* * https://www.example.com
+* * https://vpn.example.com
+* By default, BitWarden will treat all of the above websites as the same website. If you have a different login for each of the above website, BitWarden will more than likely auto-fill the wrong username & password. How do you fix BitWarden to distinguish between each of the above websites?
+* In my example, I will have a login account for the following websites:
+* * https://bitwarden.zackshomelab.com
+* * https://www.zackshomelab.com
+* * https://vpn.zackshomelab.com
+* As you can see, BitWarden thinks all three of my logins are for https://bitwarden.zackshomelab.com, which is wrong!:
+
+![image](https://user-images.githubusercontent.com/107972707/209743337-4f62bc24-930d-4c58-870f-1bef7548193b.png)
+
+* I only want login bitwarden.zackshomelab.com to appear. In order to do this, I'll need to perform the following steps on all three logins:
+* Search for the login (e.g., bitwarden.zackshomelab.com), and click it:
+
+![image](https://user-images.githubusercontent.com/107972707/209743412-ae2d714f-febf-4320-a509-0f7c3c215bc3.png)
+
+* Click Edit in the top-right:
+
+![image](https://user-images.githubusercontent.com/107972707/209743456-4bf8932b-a14f-4911-8ca3-c97b14468487.png)
+
+* Within URI, click the gear icon to update its settings, like so:
+
+![image](https://user-images.githubusercontent.com/107972707/209743495-9610c411-8262-4eb1-9765-115fd292f98b.png)
+
+* Change the 'Default match detection' to 'Host' and click Save:
+
+![image](https://user-images.githubusercontent.com/107972707/209743539-57f381fb-ac01-4599-99fe-c694433d0e1f.png)
+
+* I'll repeat this process for the other 2 logins:
+* * vpn.zackshomelab.com
+* * www.zackshomelab.com
+* Once i've updated the above logins, I now only have 1 login for bitwarden.zackshomelab.com!:
+
+![image](https://user-images.githubusercontent.com/107972707/209745385-9d14cd3a-5a5e-48b2-b758-8942db21edd4.png)
 
 ## How-To Enable Autofill on Page Load
 * If you would like BitWarden to automatically load your username/passwords upon loading a page, follow these steps!
@@ -466,4 +501,61 @@ Emergency access is for if you were to forget your master password, we'll be abl
 * Settings are saved automatically!
 
 ## How-To Utilize Custom Fields
-* 
+* Custom Fields allow you to do pretty advanced things, such as checking the 'remember me' button, so you don't have to. 
+* In this example, I'll demonstrate how to check 'Remember Me' on one of my logins automatically.
+
+### Step 1. Open Login in Edit Mode
+* First, I'll need to open the BitWarden Extension and select Popout:
+
+![image](https://user-images.githubusercontent.com/107972707/209746952-d5970a3f-917d-4d95-83c4-6659fda5ddf6.png)
+
+* I will search and open my 'Private Emai' Login within BitWarden:
+
+![image](https://user-images.githubusercontent.com/107972707/209747057-1bd5c5af-b5ff-4f48-801d-78df11b1d941.png)
+
+* Click Edit:
+
+![image](https://user-images.githubusercontent.com/107972707/209747079-975cf4cf-9374-4fc1-bc81-a19b21136118.png)
+
+* Proceed to Step 2
+
+### Step 2. Retrieve Checkbox ID
+* With my login in Edit mode, I can now move to the login page of the website I want to automate. 
+* I want BitWarden to check the 'Keep me signed in' button for this login:
+
+![image](https://user-images.githubusercontent.com/107972707/209747186-8feb4cd9-14cc-4f45-ae7a-4d2347ddaf91.png)
+
+* To do so, I'll need to grab the Checkbox's ID. Which can be done by right clicking the checkbox and selecting 'Inspect':
+
+![image](https://user-images.githubusercontent.com/107972707/209747445-e7a021af-5b34-488a-841b-ed5c1ad1071b.png)
+
+* Upon inspection, a window like so is opened up:
+
+![image](https://user-images.githubusercontent.com/107972707/209747681-dbaa6d06-b9c3-4f7a-8d04-98a371cabb49.png)
+
+* Where my mouse is located, you'll see an id="keepMeSignedIn". I'll need to copy the 'keepMeSignedIn' and input this within BitWarden.
+
+### Step 3. Input CheckBox ID in BitWarden
+* Browse to the edited Login within BitWarden from Step 1.
+* Scroll and under Custom Fields, select Boolean:
+
+![image](https://user-images.githubusercontent.com/107972707/209747839-a2787f79-e4c5-4906-beb7-14493e79cf0c.png)
+
+* Click New Custom field:
+
+![image](https://user-images.githubusercontent.com/107972707/209747898-3a0638ff-1f3a-4657-986d-7298b5eec136.png)
+
+* I'll need to input the ID from Step 2, which was **KeepMeSignedIn** and check the box next to it, like so:
+
+![image](https://user-images.githubusercontent.com/107972707/209747975-38d0c1e2-925e-49be-86c7-8331ea9be0a8.png)
+
+* Click Save:
+
+### Step 4. Test Automation
+* Now that I have the 'Keep me signed in' button added to my login, I'll search for my login within the BitWarden Extension and launch the website, like so:
+
+![image](https://user-images.githubusercontent.com/107972707/209748095-328e10bf-c60f-4d47-9d2b-c5f06157e446.png)
+
+* BitWarden populated everything!:
+
+![image](https://user-images.githubusercontent.com/107972707/209748128-aef1fd7c-64f2-419f-92d2-a812930e204b.png)
