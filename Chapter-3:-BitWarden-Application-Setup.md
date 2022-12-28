@@ -91,12 +91,12 @@ sudo ufw reload
 
 ![image](https://user-images.githubusercontent.com/107972707/209601023-430fad85-9172-4bf3-b0eb-fda8fac9ab40.png)
 
-** Token Name: Let's Encrypt API Token
-** Permissions: Zone, DNS, Edit
-** Zone Resources: Include, Specific Zone, select your domain(s)
-** Client IP Address Filtering: I personally set this to my Static IP. So, I'd input a CIDR Notation such as 8.8.8.8/32 (this is just an example)
-** TTL: I personally set these tokens to 6 months and have reminders set. 
-** Click Continue to summary
+* * Token Name: Let's Encrypt API Token
+* * Permissions: Zone, DNS, Edit
+* * Zone Resources: Include, Specific Zone, select your domain(s)
+* * Client IP Address Filtering: I personally set this to my Static IP. So, I'd input a CIDR Notation such as 8.8.8.8/32 (this is just an example)
+* * TTL: I personally set these tokens to 6 months and have reminders set. 
+* * Click Continue to summary
 * Save this API Token for Later
 
 ## Step 5b. Install Let's Encrypt
