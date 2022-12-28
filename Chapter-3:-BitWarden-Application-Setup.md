@@ -8,7 +8,7 @@
 * [Step 7. Retrieve Installation ID & Installation Key](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-3:-BitWarden-Application-Setup#step-7-retrieve-installation-id--installation-key)
 * [Step 8. Install BitWarden](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-3:-BitWarden-Application-Setup#step-8-install-bitwarden)
 * [Step 9. Update SSL Settings in BitWarden's Configuration File](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-3:-BitWarden-Application-Setup#step-9-update-ssl-settings-in-bitwardens-configuration-file)
-* [Step 10. Copy SSL Certificate to BitWarden's Environment & Initialize BitWArden](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-3:-BitWarden-Application-Setup#step-10-copy-ssl-certificates--initialize-bitwarden)
+* [Step 10. Copy SSL Certificate to BitWarden's Environment & Initialize BitWarden](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-3:-BitWarden-Application-Setup#step-10-copy-ssl-certificates--initialize-bitwarden)
 * [Step 11. Create Self-Hosted BitWarden Account](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-3:-BitWarden-Application-Setup#step-11-create-self-host-account)
 * [Step 12. Enable SMTP](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-3:-BitWarden-Application-Setup#step-12-enable-smtp)
 * [Step 13. Promote Self-Hosted BitWarden Account to Admin](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-3:-BitWarden-Application-Setup#step-13-promote-self-hosted-bitwarden-account-to-admin)
