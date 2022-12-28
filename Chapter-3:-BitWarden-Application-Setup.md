@@ -156,8 +156,8 @@ sudo chown root:root ~/acme.credentials
 sudo certbot certonly --dns-cloudflare --dns-cloudflare-credentials ~/acme.credentials --dns-cloudflare-propagation-seconds 60 -d bitwarden.zackshomelab.com
 ```
 
-** Type in the email address to receive alerts for 'if' your certificate doesn't renew (IIRC you are reminded quite a bit ahead of time if there's an issue). 
-** Accept the TOS
+* * Type in the email address to receive alerts for 'if' your certificate doesn't renew (IIRC you are reminded quite a bit ahead of time if there's an issue). 
+* * Accept the TOS
  
 ## Step 5e. Auto Renewal
 * Auto-renewal will be explained in Chapter 4. BitWarden Maintenance
@@ -236,13 +236,13 @@ sudo chown -R bitwarden /opt/bitwarden
 
 `./bitwarden.sh install`
  
-** Enter the domain of your BitWarden instance (e.g., bitwarden.example.com)
-** Do you want to use Let's Encrypt to Generate a SSL Certificate?: This varies on your environment. If you used an ACME challenger, you will select 'n' for this question. Since I did, I'll be inputting 'n'
-** Enter the database name for your Bitwarden instance (ex. vault): vault
-** Enter your installation ID (from Step 6): 
-** Enter your Installation Key (from Step 6):
-** Do you have a SSL certificate to use? (yn): If you were like me and used a Let's Encrypt ACME Challenger, type 'n'
-** Do you want to generate a self-signed SSL certificate? (y/n): n
+* * Enter the domain of your BitWarden instance (e.g., bitwarden.example.com)
+* * Do you want to use Let's Encrypt to Generate a SSL Certificate?: This varies on your environment. If you used an ACME challenger, you will select 'n' for this question. Since I did, I'll be inputting 'n'
+* * Enter the database name for your Bitwarden instance (ex. vault): vault
+* * Enter your installation ID (from Step 6): 
+* * Enter your Installation Key (from Step 6):
+* * Do you have a SSL certificate to use? (yn): If you were like me and used a Let's Encrypt ACME Challenger, type 'n'
+* * Do you want to generate a self-signed SSL certificate? (y/n): n
 
 ![image](https://user-images.githubusercontent.com/107972707/209602358-4a403b07-1b70-4993-88e8-1f0dce533831.png)
 
@@ -414,9 +414,9 @@ adminSettings__admins=zack@zackshomelab.com,example2@zackshomelab.com
 
 # Step 15. Import Organization's License File
 •	In Step 6 of this chapter we created our organization. We'll need to add our organization to our self-hosted BitWarden. This will require us to download our subscription file from our online BitWarden account. This can be done by following:
-** Browse to the online BitWarden vault: https://vault.bitwarden.com/
-** Login with your account you created in Step 6
-** Click Organizations upon login:
+* * Browse to the online BitWarden vault: https://vault.bitwarden.com/
+* * Login with your account you created in Step 6
+* * Click Organizations upon login:
 
 ![image](https://user-images.githubusercontent.com/107972707/209604324-bf76ca16-73e5-4968-8b20-228f85747b8f.png)
 
@@ -444,9 +444,9 @@ adminSettings__admins=zack@zackshomelab.com,example2@zackshomelab.com
 
 * And there you have it! You have now deployed a Self-Hosted Bitwarden Instance!
 * The next chapter is demonstrating how to automatically maintain BitWarden. These instructions include:
-** How-To Automate SSL Renewal
-** How-To Automate Backups
-** How-To Automate Software Updates/Upgrades
-** How-To Restore from Backups
+* * How-To Automate SSL Renewal
+* * How-To Automate Backups
+* * How-To Automate Software Updates/Upgrades
+* * How-To Restore from Backups
 
 # Proceed to Chapter 4
