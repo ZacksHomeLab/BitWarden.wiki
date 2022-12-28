@@ -144,7 +144,8 @@ wget -q "[https://packages.microsoft.com/config/ubuntu/$(lsb_release -rs)/packag
 * Click Save changes
 * Depending on your environment, you may want to add more accounts. (not shown is me adding the 'Administrators' group back to the share for access as well)
 
-## Step 4. Connect Network Share to BitWarden Server
+## Step 4. Install AutoFS & Cifs-Utils
+* AutoFS & Cifs-Utils are the required packages to mount network shares on Ubuntu.
 * While SSH'd into your BitWarden server as a sudoer user, install the following packages:
 
 `sudo apt-get -y install autofs cifs-utils`
