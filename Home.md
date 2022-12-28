@@ -1,4 +1,4 @@
-# BitWarden Self-Host Installation Instructions
+# BitWarden Repository Wiki
 
 This repository is essentially a 'How-To' guide on deploying a self-hosted BitWarden instance. These instructions are targeted towards IT Personel who would like to deploy BitWarden into their organization. 
 
