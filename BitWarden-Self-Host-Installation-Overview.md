@@ -101,6 +101,6 @@ This chapter is broken down into these sections:
 * * How-To Share a Password or File
 
 * Advanced Password Management Tutorials
-* * How-To Prioritize Logins
+* * How-To Fix BitWarden Providing the Wrong Account
 * * How-To Enable Autofill on Page Load
 * * How-To Utilize Custom Fields
