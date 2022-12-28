@@ -2,26 +2,26 @@
 This chapter demonstrates how to use BitWarden from the application side of things. It's a big part in training end-users with new services and this documentation will cover said training. 
 
 This chapter is broken down into these sections:
-* About BitWarden
-* * What is BitWarden?
-* * What are Collections?
-* * Who can see my passwords?
+* [About BitWarden](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-6:-User-Training#about-bitwarden)
+* * [What is BitWarden?](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-6:-User-Training#what-is-bitwarden)
+* * [What are Collections?](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-6:-User-Training#what-are-collections)
+* * [Who can see my passwords?](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-6:-User-Training#who-can-see-my-passwords)
 
-* Access Management Tutorials
-* * How-To Access BitWarden
-* * How-To Setup Emergency Access
+* [Access Management Tutorials](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-6:-User-Training#access-management-tutorials)
+* * [How-To Access BitWarden](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-6:-User-Training#how-to-access-bitwarden)
+* * [How-To Setup Emergency Access](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-6:-User-Training#how-to-setup-emergency-access)
 
-* Password Management Tutorials
-* * How-To Save a Password
-* * How-To Access a Password
-* * How-To Update a Password
-* * How-To Move a Password to Collection
-* * How-To Share a Password or File
+* [Password Management Tutorials](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-6:-User-Training#password-management-tutorials)
+* * [How-To Save a Password](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-6:-User-Training#how-to-save-a-password)
+* * [How-To Access a Password](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-6:-User-Training#how-to-access-a-password)
+* * [How-To Update a Password](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-6:-User-Training#how-to-update-a-password)
+* * [How-To Move a Password to Collection](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-6:-User-Training#how-to-move-a-password-to-collection)
+* * [How-To Share a Password or File](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-6:-User-Training#how-to-share-a-password-or-file)
 
-* Advanced Password Management Tutorials
-* * How-To Fix BitWarden Providing the Wrong Account
-* * How-To Enable Autofill on Page Load
-* * How-To Utilize Custom Fields
+* [Advanced Password Management Tutorials](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-6:-User-Training#advanced-password-management-tutorials)
+* * [How-To Fix BitWarden Providing the Wrong Account](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-6:-User-Training#how-to-fix-bitwarden-providing-the-wrong-account)
+* * [How-To Enable Autofill on Page Load](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-6:-User-Training#how-to-enable-autofill-on-page-load)
+* * [How-To Utilize Custom Fields](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-6:-User-Training#how-to-utilize-custom-fields)
 
 # About BitWarden
 
