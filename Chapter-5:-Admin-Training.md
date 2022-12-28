@@ -2,19 +2,19 @@
 When it comes to new services, I like to summarize the administrative tasks as my documentation can be a bit overwhelming. This chapter will summarize the administrative tasks for BitWarden.
 
 This chapter is broken down into these sections:
-* Software Maintenance
-* * How-To Backup BitWarden
-* * How-To Restore from a Backup
-* * How-To Update BitWarden
-* User Management
-* * How-To Add New Users
-* * How-To Setup Emergency Access
-* * How-To Create a Collection
-* * How-To Add User to Collection
-* Software Management
-* * How-To Setup BitWarden on Mobile Device
-* * How-To Setup BitWarden on Browser
-* * How-To Setup BitWarden on Computer
+* [Software Maintenance](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#software-maintenance)
+* * [How-To Backup BitWarden](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#how-to-backup-bitwarden)
+* * [How-To Restore from a Backup](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#how-to-restore-from-a-backup)
+* * [How-To Update BitWarden](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#how-to-update-bitwarden)
+* [User Management](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#user-management)
+* * [How-To Add New Users](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#how-to-add-new-users)
+* * [How-To Setup Emergency Access](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#how-to-setup-emergency-access)
+* * [How-To Create a Collection](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#how-to-create-a-collection)
+* * [How-To Add User to Collection](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#how-to-add-user-to-collection)
+* [Software Management](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#software-management)
+* * [How-To Setup BitWarden on Mobile Device](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#how-to-setup-bitwarden-on-mobile-device)
+* * [How-To Setup BitWarden on Browser](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#how-to-setup-bitwarden-on-browser)
+* * [How-To Setup BitWarden on Computer](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#how-to-setup-bitwarden-on-computer)
 
 # Software Maintenance
 ## How-To Backup BitWarden
