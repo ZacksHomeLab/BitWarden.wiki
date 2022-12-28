@@ -64,4 +64,4 @@
 
 ![image](https://user-images.githubusercontent.com/107972707/209594895-dbe2e2a0-82ab-4295-a18e-d52ceed41482.png)
 
-Proceed to Chapter 2
+# [Proceed to Chapter 2](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-2:-Operating-System-Setup)
