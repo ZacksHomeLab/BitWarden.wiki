@@ -1,21 +1,20 @@
 # High-Level Steps:
-* Configure On-Premises DNS
-* Install Docker & Docker Compose
-* Create BitWarden Service Account
-* Configure Firewall for HTTP & HTTPS
-* SSL Configuration (Let's Encrypt W/ ACME Challenger)
-* Create BitWarden Account & Organization
-* Retrieve Installation ID & Installation Key
-* Install BitWarden
-* Update SSL Settings in BitWarden's Configuration File
-* Copy SSL Certificate to BitWarden's Environment
-* Initialize BitWarden
-* Enable SMTP
-* Create Self-Hosted BitWarden Account
-* Promote Self-Hosted BitWarden Account to Admin
-* Verify Self-Hosted BitWarden Account's Email
-* Import Organization's License File
-* Proceed to Chapter 4
+* [Step 1. Configure On-Premises DNS](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-3:-BitWarden-Application-Setup#step-1-configure-on-premises-dns)
+* [Step 2. Install Docker & Docker Compose](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-3:-BitWarden-Application-Setup#step-2-install-docker--docker-compose)
+* [Step 3. Create BitWarden Service Account](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-3:-BitWarden-Application-Setup#step-3-create-bitwarden-service-account)
+* [Step 4. Configure Firewall for HTTP & HTTPS](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-3:-BitWarden-Application-Setup#step-4-configure-firewall-for-htpt--https)
+* [Step 5. SSL Configuration (Let's Encrypt W/ ACME Challenger)](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-3:-BitWarden-Application-Setup#step-5-ssl-configuration-lets-encrypt-w-acme-challenger)
+* [Step 6. Create BitWarden Account & Organization](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-3:-BitWarden-Application-Setup#step-6-create-bitwarden-organizationaccount)
+* [Step 7. Retrieve Installation ID & Installation Key](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-3:-BitWarden-Application-Setup#step-7-retrieve-installation-id--installation-key)
+* [Step 8. Install BitWarden](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-3:-BitWarden-Application-Setup#step-8-install-bitwarden)
+* [Step 9. Update SSL Settings in BitWarden's Configuration File](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-3:-BitWarden-Application-Setup#step-9-update-ssl-settings-in-bitwardens-configuration-file)
+* [Step 10. Copy SSL Certificate to BitWarden's Environment & Initialize BitWArden](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-3:-BitWarden-Application-Setup#step-10-copy-ssl-certificates--initialize-bitwarden)
+* [Step 11. Create Self-Hosted BitWarden Account](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-3:-BitWarden-Application-Setup#step-11-create-self-host-account)
+* [Step 12. Enable SMTP](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-3:-BitWarden-Application-Setup#step-12-enable-smtp)
+* [Step 13. Promote Self-Hosted BitWarden Account to Admin](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-3:-BitWarden-Application-Setup#step-13-promote-self-hosted-bitwarden-account-to-admin)
+* [Step 14. Verify Self-Hosted BitWarden Account's Email](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-3:-BitWarden-Application-Setup#step-14-verify-self-hosted-bitwarden-accounts-email)
+* [Step 15. Import Organization's License File](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-3:-BitWarden-Application-Setup#step-15-import-organizations-license-file)
+* [Proceed to Chapter 4](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-3:-BitWarden-Application-Setup#proceed-to-chapter-4)
 
 # Step 1. Configure On-Premises DNS
 * This will vary on the organization. I use Active Directory for my DNS Server. So, I'll need to add a DNS 'A' Record and 'PTR' Record for my BitWarden instance. 
@@ -449,4 +448,4 @@ adminSettings__admins=zack@zackshomelab.com,example2@zackshomelab.com
 * * How-To Automate Software Updates/Upgrades
 * * How-To Restore from Backups
 
-# Proceed to Chapter 4
+# [Proceed to Chapter 4](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance)
