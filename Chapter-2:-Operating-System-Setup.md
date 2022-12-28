@@ -1,32 +1,34 @@
-## High Level Steps:
+# High Level Steps:
 Follow your organization's setup process for new VMs or follow the instructions in this chapter.
-* Install Ubuntu 22.04.1 LTS
-* * Power-On Virtual Machine
-* * Select Language
-* * Installer Update Available
-* * Keyboard Selection
-* * Type of Install
-* * Network Connections
-* * Configure Proxy
-* * Configure Ubuntu Archive Mirror
-* * Guided Storage Configuration
-* * Storage Configuration
-* * Profile Setup
-* * SSH Setup
-* * Third-Party Drivers
-* * Installation Time
-* Configure Operating System
-* * Set the Root Password
-* * Upgrade / Update Packages
-* * Enable UFW
-* * Enable SSH
-* * Install Required Packages for Operating System
-* * Set hostname
-* * Set Timezone
-* * Configure SSH
-* * Join Active Directory
-* * Add Active Directory Groups to Sudoers
-* Proceed to Chapter 3
+* [Step 1. Install Ubuntu 22.04.1 LTS](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-2:-Operating-System-Setup#step-1-install-ubuntu-22041-lts)
+* * [Step 1a. Power-On Virtual Machine](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-2:-Operating-System-Setup#step-1a-power-on-virtual-machine)
+* * [Step 1b. Select Language](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-2:-Operating-System-Setup#step-1b-select-language)
+* * [Step 1c. Installer Update Available](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-2:-Operating-System-Setup#step-1c-installer-update-available)
+* * [Step 1d. Keyboard Selection](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-2:-Operating-System-Setup#step-1d-keyboard-selection)
+* * [Step 1e. Type of Install](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-2:-Operating-System-Setup#step-1e-type-of-install)
+* * [Step 1f. Network Connections](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-2:-Operating-System-Setup#step-1f-network-connections)
+* * [Step 1g. Configure Proxy](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-2:-Operating-System-Setup#step-1g-configure-proxy)
+* * [Step 1h. Configure Ubuntu Archive Mirror](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-2:-Operating-System-Setup#step-1h-configure-ubuntu-archive-mirror)
+* * [Step 1i. Guided Storage Configuration](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-2:-Operating-System-Setup#step-1i-guided-storage-configuration)
+* * [Step 1j. Storage Configuration](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-2:-Operating-System-Setup#step-1j-storage-configuration)
+* * [Step 1k. Profile Setup](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-2:-Operating-System-Setup#step-1k-profile-setup)
+* * [Step 1l. SSH Setup](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-2:-Operating-System-Setup#step-1l-ssh-setup)
+* * [Step 1m. Third-Party Drivers](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-2:-Operating-System-Setup#step-1m-third-party-drivers)
+* * [Step 1n. Featured Server Snaps](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-2:-Operating-System-Setup#step-1n-featured-server-snaps)
+* * [Step 1o. Installation Time](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-2:-Operating-System-Setup#step-1o-installation-time)
+* [Step 2. Configure Operating System](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-2:-Operating-System-Setup#step-2-configure-operating-system)
+* * [Step 2a. Set the Root Password](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-2:-Operating-System-Setup#step-2a-set-root-password)
+* * [Step 2b. Update / Update Packages](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-2:-Operating-System-Setup#step-2b-update--upgrade-packages)
+* * [Step 2c. Enable UFW](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-2:-Operating-System-Setup#step-2c-enable-ufw)
+* * [Step 2d. Enable SSH](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-2:-Operating-System-Setup#step-2d-enable-ssh)
+* * [Step 2e. Install Required Packages for Operating System](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-2:-Operating-System-Setup#step-2e-install-required-packages-for-operating-system)
+* * [Step 2f. Set hostname](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-2:-Operating-System-Setup#step-2f-set-hostname)
+* * [Step 2g. Set TimeZone](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-2:-Operating-System-Setup#step-2g-set-timezone)
+* * [Step 2h. Configure SSH](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-2:-Operating-System-Setup#step-2h-configure-ssh)
+* * [Step 2i. Join Active Directory](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-2:-Operating-System-Setup#step-2i-join-active-directory)
+* * [Step 2j. Modify Active Directory Settings](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-2:-Operating-System-Setup#step-2j-modify-active-directory-settings)
+* * [Step 2k. Add Active Directory Groups as Sudoers](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-2:-Operating-System-Setup#step-2k-add-active-directory-groups-as-sudoers)
+* [Proceed to Chapter 3](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-2:-Operating-System-Setup#proceed-to-chapter-3)
 
 # Step 1. Install Ubuntu 22.04.1 LTS
 ## Step 1a. Power-On Virtual Machine
@@ -371,4 +373,4 @@ EOF
 
 ![image](https://user-images.githubusercontent.com/107972707/209599553-6c93e409-61f9-4532-9bf5-dbd49930f6e0.png)
 
-# Proceed to Chapter 3
+# [Proceed to Chapter 3](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-3:-BitWarden-Application-Setup)
