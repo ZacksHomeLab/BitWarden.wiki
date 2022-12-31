@@ -286,7 +286,7 @@ Default: yes
 Priority: 900
 Session-Type: Additional
 Session:
-	required pam_mkhomedir.so umask=0022 skel=/etc/skel
+        required                        pam_mkhomedir.so umask=0022 skel=/etc/skel
 EOF
 ```
 * Enable mkhomedir:
@@ -311,7 +311,7 @@ default_shell = /bin/bash
 krb5_store_password_if_offline = True
 cache_credentials = False
 # Replace example.com
-krb5_realm = example.com
+krb5_realm = EXAMPLE.COM
 realmd_tags = manages-system joined-with-adcli
 id_provider = ad
 # If use_fully_qualified_names is set to false, have your fallback_homedir be this
