@@ -339,7 +339,7 @@ EOF
 
 * Point SSSD service to your new configuration file:
 
-`sudo ssd --config /etc/sssd/conf.d/contoso.conf`
+`sudo sssd --config /etc/sssd/conf.d/example.conf`
 
 * Perform a configuration file check to make sure you didn't have any syntax errors or incorrect values:
 
