@@ -19,7 +19,7 @@
 * Requirements to Run Scripts
 * * [How-To Install PWSH](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-install-pwsh)
 * * [How-To Install ZHLBitWarden PowerShell Module](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-install-zhlbitwarden-powershell-module)
-* * How-To Configure Email Notifications (Optional)
+* * [How-To Configure Email Notifications (Optional)](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-configure-email-notifications-optional)
 
 * [How-To Automate SSL Renewal](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-automate-ssl-renewal)
 * * [Requirements](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#requirements)
@@ -39,7 +39,7 @@
 * [How-To Automate Software Updates/Upgrades](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-automate-software-updatesupgrades)
 * * [Requirements](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#requirements-3)
 * * [Step 1. Create PowerShell Script](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-1-create-powershell-script-1)
-* * Step 2. Create Cronjob for Automated Updates
+* * [Step 2. Create Cronjob for Automated Updates](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-2-create-cronjob-for-automated-updates)
 * [How-To Restore from Backups](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-restore-from-a-backup)
 * * [Requirements](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#requirements-4)
 * * [Step 1. Create PowerShell Script](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-1-create-powershell-script-2)
@@ -119,7 +119,7 @@ sudo nano /opt/bitwarden/ZHLBitWarden.psm1
 These instructions assume you've followed these steps:
 * [How-To Install PWSH](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-install-pwsh)
 * [How-To Install ZHLBitWarden PowerShell Module](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-install-zhlbitwarden-powershell-module)
-* How-To Configure Email Notifications (Optional)
+* [How-To Configure Email Notifications (Optional)](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-configure-email-notifications-optional)
 
 This will vary upon your organization/environment but if you were using Let's Encrypt with an ACME Challenger like myself, you would follow these instructions.
 
@@ -424,9 +424,9 @@ sudo crontab -e
 # How-To Automate Software Updates/Upgrades
 ## Requirements
 These instructions assume you've followed these steps:
-* How-To Install PWSH
-* How-To Install ZHLBitWarden PowerShell Module
-* How-To Configure Email Notifications (Optional)
+* [How-To Install PWSH](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-install-pwsh)
+* [How-To Install ZHLBitWarden PowerShell Module](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-install-zhlbitwarden-powershell-module)
+* [How-To Configure Email Notifications (Optional)](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-configure-email-notifications-optional)
 
 ## Step 1. Create PowerShell Script
 * This PowerShell script assumes you have the backup-bitwarden.ps1 script up and working.
@@ -465,9 +465,8 @@ sudo crontab -e
 # How-To Restore From a Backup
 ## Requirements
 These instructions assume you've followed these steps:
-* How-To Install PWSH
-* How-To Install ZHLBitWarden PowerShell Module
-* How-To Configure Email Notifications (Optional)
+* [How-To Install PWSH](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-install-pwsh)
+* [How-To Install ZHLBitWarden PowerShell Module](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-install-zhlbitwarden-powershell-module)
 
 ## Step 1. Create PowerShell Script
 * This PowerShell script assumes you have the backup-bitwarden.ps1 script up and working.
