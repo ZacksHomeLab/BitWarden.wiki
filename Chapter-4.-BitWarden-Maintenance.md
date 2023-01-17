@@ -4,16 +4,16 @@
 * * This module is **REQUIRED** for every script mentioned below.
 * BitWarden Automated SSL Renewal
 * * [(Link to update-bitwardenSSL.ps1)](https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/scripts/update-bitwardenSSL.ps1)
-* * For deployment instructions, follow the steps mentioned in this document under 'How-To Automate SSL Renewal'
+* * For deployment instructions, follow [How-To Automate SSL Renewal](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-automate-ssl-renewal)
 * BitWarden Automated Backups
 * * [(Link to backup-bitwarden.ps1)](https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/scripts/backup-bitwarden.ps1)
-* * For deployment instructions, follow the steps mentioned in this document under 'How-To Automate Backups'
+* * For deployment instructions, follow [How-To Automate Backups](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-automate-backups)
 * BitWarden Restore From Backup
 * * [(Link to restore-bitwarden.ps1)](https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/scripts/restore-bitwarden.ps1)
-* * For deployment instructions, follow the steps mentioned in this document under 'How-To Restore From a Backup'
+* * For deployment instructions, follow [How-To Restore From a Backup](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-restore-from-a-backup)
 * BitWarden Automated Updates
 * * [(Link to update-bitwarden.ps1)](https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/scripts/update-bitwarden.ps1)
-* * For deployment instructions, follow the steps mentioned in this document under 'How-To Automate Software Updates/Upgrades'
+* * For deployment instructions, follow [How-To Automate Software Updates/Upgrades](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-automate-software-updatesupgrades)
 
 # High-Level Steps:
 * [Requirements to Run Scripts](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#requirements)
@@ -214,10 +214,12 @@ sudo nano /opt/bitwarden/bwdata/env/global.override.env
 ```
 * Save the file
 
-### Step 5. Configure SMTP Relay
+### Step 5. Configure SMTP Relay (Optional)
+Email sending may be working at this point. If it is, this step may not be required.
+
 If you have security defaults enabled within your organization, SMTP Auth would be disabled in your organization, and also your newly created mailbox. There are ways to enable SMTP Auth for specific mailboxes but you're bypassing said security defaults. 
 
-To utilize security defaults within your organization, a Mail Flow connector can be created to send Email from On-premises to Microsoft's servers.
+To utilize security defaults within your organization, a Mail Flow connector may be necessary to send Email from On-premises to Microsoft's servers.
 
 * Log into Exchange Admin Center: https://admin.exchange.microsoft.com/#/
 * Expand Mail flow and select Connectors:
@@ -254,6 +256,46 @@ To utilize security defaults within your organization, a Mail Flow connector can
 
 ![image](https://user-images.githubusercontent.com/107972707/212808601-a7266605-1910-4636-a48d-e75b3c5fb427.png)
 
+## Option 2. Send Email with Authentication
+
+### Step 1. Create Shared Mailbox.
+Follow [Step 1. Create Shared Mailbox](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-1-create-shared-mailbox). under [Option 1. Send Email without Authentication](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#option-1-send-email-without-authentication).
+
+### Step 2. Hide Mailbox from GAL (Optional)
+This step is optional.
+Follow [Step 2. Hide Mailbox from GAL (Optional)](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-2-hide-mailbox-from-gal-optional). under [Option 1. Send Email without Authentication](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#option-1-send-email-without-authentication).
+
+### Step 3. Update External DNS Record
+Follow [Step 3. Update External DNS Record](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-3-update-external-dns-record). under [Option 1. Send Email without Authentication](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#option-1-send-email-without-authentication).
+
+### Step 4. Update BitWarden Global Environment Settings
+This step assumes you've done the following:
+* Created a Shared Mailbox
+* Added your IP Addresses into your TXT Record
+
+* The PowerShell Scripts will gather the appropriate SMTP settings found in this file:
+```
+/opt/bitwarden/bwdata/env/global.override.env
+```
+* You will need to update the following settings in the above file:
+
+| Variables                            | Values                   |
+|--------------------------------------|--------------------------|
+| globalSettings__mail__smtp__host     | smtp.office365.com       |
+| globalSettings__mail__smtp__port     | 587                      |
+| globalSettings__mail__smtp__ssl      | true                     |
+| globalSettings__mail__smtp__username | bitwarden@yourdomain.com |
+| globalSettings__mail__smtp__password | YOUR_PASSWORD_HERE       |
+
+NOTE: We are using SSL as you'll more than likely get 'StartTLS' errors if not.
+Replace the username & password with your BitWarden's Email username & password.
+
+* Open the global environments file and apply your values:
+
+```
+sudo nano /opt/bitwarden/bwdata/env/global.override.env
+```
+* Save the file
 
 # How-To Automate SSL Renewal
 ## Requirements
