@@ -22,21 +22,21 @@
 * * How-To Configure Email Notifications (Optional)
 
 * How-To Automate SSL Renewal
-* * Requirements
-* * Step 1. Create PowerShell Script
-* * Step 2. Automate SSL Renewal via Cronjob
-* How-To Automate Backups
-* * Requirements
-* * Step 1. Create Backup Service Account
-* * Step 2. Create Network Share for Backups
-* * Step 3. Install AutoFS & Cifs-Utils
-* * Step 4. Create Authentication File for Network Share
-* * Step 5. Populate Authentication File
-* * Step 6. Create AutoFS Mount File
-* * Step 7. Create PowerShell Backup Script
-* * Step 8. Create Password File for Encryption
-* * Step 9. Create Cronjob for Automated Backups
-* How-To Automate Software Updates/Upgrades
+* * [Requirements](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#requirements)
+* * [Step 1. Create PowerShell Script](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-1-create-powershell-script)
+* * [Step 2. Automate SSL Renewal via Cronjob](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-2-automate-ssl-renewal-via-cronjob)
+* [How-To Automate Backups](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-automate-backups)
+* * [Requirements](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#requirements-1)
+* * [Step 1. Create Backup Service Account](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-1-create-backup-service-account)
+* * [Step 2. Create Network Share for Backups](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-2-create-network-share-for-backups)
+* * [Step 3. Install AutoFS & Cifs-Utils](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-3-install-autofs--cifs-utils)
+* * [Step 4. Create Authentication File for Network Share](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-4-create-authentication-file-for-network-share)
+* * [Step 5. Populate Authentication File](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-5-populate-authentication-file)
+* * [Step 6. Create AutoFS Mount File](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-6-create-autofs-mount-file)
+* * [Step 7. Create PowerShell Backup Script](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-7-create-powershell-backup-script)
+* * [Step 8. Create Password File for Encryption](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-8-create-password-file-for-encryption)
+* * [Step 9. Create Cronjob for Automated Backups](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-9-creating-cronjobs)
+* [How-To Automate Software Updates/Upgrades](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-automate-software-updatesupgrades)
 * * Requirements
 * * Step 1. Create PowerShell Script
 * * Step 2. Create Cronjob for Automated Updates
@@ -420,6 +420,12 @@ sudo crontab -e
 ![image](https://user-images.githubusercontent.com/107972707/209606188-96cc100d-586f-4566-ac14-67af7df5c274.png)
 
 # How-To Automate Software Updates/Upgrades
+## Requirements
+These instructions assume you've followed these steps:
+* How-To Install PWSH
+* How-To Install ZHLBitWarden PowerShell Module
+* How-To Configure Email Notifications (Optional)
+
 ## Step 1. Create PowerShell Script
 * This PowerShell script assumes you have the backup-bitwarden.ps1 script up and working.
 * Create the following PowerShell script:
@@ -455,6 +461,12 @@ sudo crontab -e
 ![image](https://user-images.githubusercontent.com/107972707/209606379-a864dc9f-0b25-4198-81ae-3f77aeb9da5a.png)
 
 # How-To Restore From a Backup
+## Requirements
+These instructions assume you've followed these steps:
+* How-To Install PWSH
+* How-To Install ZHLBitWarden PowerShell Module
+* How-To Configure Email Notifications (Optional)
+
 ## Step 1. Create PowerShell Script
 * This PowerShell script assumes you have the backup-bitwarden.ps1 script up and working.
 * Create the following PowerShell script:
