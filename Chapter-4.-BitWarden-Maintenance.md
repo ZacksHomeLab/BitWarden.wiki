@@ -1,79 +1,172 @@
+# Scripts
+* ZHLBitWarden Module 
+* * [(Link to ZHLBitWarden Module)](https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/modules/ZHLBitWarden/ZHLBitWarden.psm1)
+* * This module is **REQUIRED** for every script mentioned below.
+* BitWarden Automated SSL Renewal
+* * [(Link to update-bitwardenSSL.ps1)](https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/scripts/update-bitwardenSSL.ps1)
+* * For deployment instructions, follow the steps mentioned in this document under 'How-To Automate SSL Renewal'
+* BitWarden Automated Backups
+* * [(Link to backup-bitwarden.ps1)](https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/scripts/backup-bitwarden.ps1)
+* * For deployment instructions, follow the steps mentioned in this document under 'How-To Automate Backups'
+* BitWarden Restore From Backup
+* * [(Link to restore-bitwarden.ps1)](https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/scripts/restore-bitwarden.ps1)
+* * For deployment instructions, follow the steps mentioned in this document under 'How-To Restore From a Backup'
+* BitWarden Automated Updates
+* * [(Link to update-bitwarden.ps1)](https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/scripts/update-bitwarden.ps1)
+* * For deployment instructions, follow the steps mentioned in this document under 'How-To Automate Software Updates/Upgrades'
+
 # High-Level Steps:
-* How-To Automate SSL Renewal [(Link to Script)](https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/bitwarden_cert_renewal.sh)
-* How-To Automate Backups [(Link to Script)](https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/backup-bitwarden.ps1)
-* How-To Automate Software Updates/Upgrades [(Link to Script)](https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/update-bitwarden.ps1)
-* How-To Restore from Backups [(Link to Script)](https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/restore-bitwarden.ps1)
+* Requirements to Run Scripts
+* * How-To Install PWSH
+* * How-To Install ZHLBitWarden PowerShell Module
+* * How-To Configure Email Notifications (Optional)
 
-# How-To Automate SSL Renewal:
-* This will vary upon your organization/environment but if you were using Let's Encrypt with an ACME Challenger like myself, you would follow these instructions.
-* Essentially, we'll be using a script that'll copy the newly created SSL certificates to BitWarden's environment and restart the service.
-* The following shell file will require tweaking to your environment. What will require tweaking?
-** The URL of your Let's Encrypt (ideally, you've configured Let's Encrypt for bitwarden.example.com (but replace example.com with your domain name)
-** Potentially, the DNS Propagation of your renewal. The default is 10 seconds which I don't trust. I'll be adding my ACME Challenger's plugin to adjust the propagation to 120 seconds. You may need to tweak this to match your ACME Challenger.
-** The shell file is located here:
-* Open an empty shell script on your BitWarden Server:
+* How-To Automate SSL Renewal
+* * Requirements
+* * Step 1. Create PowerShell Script
+* * Step 2. Automate SSL Renewal via Cronjob
+* How-To Automate Backups
+* * Requirements
+* * Step 1. Create Backup Service Account
+* * Step 2. Create Network Share for Backups
+* * Step 3. Install AutoFS & Cifs-Utils
+* * Step 4. Create Authentication File for Network Share
+* * Step 5. Populate Authentication File
+* * Step 6. Create AutoFS Mount File
+* * Step 7. Create PowerShell Backup Script
+* * Step 8. Create Password File for Encryption
+* * Step 9. Create Cronjob for Automated Backups
+* How-To Automate Software Updates/Upgrades
+* * Requirements
+* * Step 1. Create PowerShell Script
+* * Step 2. Create Cronjob for Automated Updates
+* How-To Restore from Backups
+* * Requirements
+* * Step 1. Create PowerShell Script
+* * Step 2. Run PowerShell Script
 
-`sudo nano /opt/bitwarden/bitwarden_cert_renewal.sh`
- 
-* Copy the contents of the shell script linked here: https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/bitwarden_cert_renewal.sh
-* Make the necessary adjustments mentioned earlier.
-* Example of me tweaking the script for my environment:
+# How-To Install PWSH
+PowerShell is required to run said scripts. Follow these instructions if you do NOT have PowerShell installed on your Virtual Machine. Otherwise, you may skip to 'How-To Install ZHLBitWarden PowerShell Module'
 
-| Old Values | New Values |
-| :---        | :---    |
-| | # Replace the URL with the URL of your BitWarden Instance |
-| URL=bitwarden.example.com | URL=bitwarden.zackshomelab.com |
-| | # This will vary on what ACME Challenger you used. |
-| /usr/bin/certbot renew | /usr/bin/certbot renew --dns-cloudflare-propagation-seconds 120 |
-
-* Save the file
-* Create a cronjob to auto renewal your SSL certificate:
-
-`sudo crontab -e`
- 
-* Add the following line to run the script twice a day at midnight and at noon:
-
-`0       0,12    *       *       *       sleep "$(expr "$RANDOM" / 10)"; /opt/bitwarden/bitwarden_cert_renewal.sh`
- 
-* Save the file
-
-# How-To Automate Backups
-* This will also vary by your organization as some people have a dedicated SAN, NAS, or File Server for backups. In my example, I'll just be demonstrating the overview of how to configure backups. You'll have to adjust the Folder Mapping to your organization's requirements (i.e., I mount the file share to the server to directly copy backups to my file server, your way of mounting may be different than my example).
-* NOTE: Step 2 through 7 are examples of 'how' to create a service account, create a network share, and mount the share to Linux. If you know how to do this, you can skip to Step 8 but it is required to get the backup script to work. (Well, you can store the backups locally but that's a dumb idea)
-* Before we begin, the script that I use for Automated Backups is wrote in PowerShell as PowerShell can be used between different OSes. So, if you deploy BitWarden in Windows, you'll only need to adjust a few functions to get it compatible with Windows. 
- 
-## Step 1. Install PWSH
-* Skip this if you have already installed PowerShell.
 * Update the list of packages:
 
-`sudo apt-get -y update`
+```
+sudo apt-get -y update
+```
  
 * Install Pre-requisite packages:
 
-`sudo apt-get install -y wget apt-transport-https software-properties-common`
+```
+sudo apt-get install -y wget apt-transport-https software-properties-common
+```
  
 * Change to your root directory:
 
-`cd ~`
+```
+cd ~
+```
  
-* Downloadthe Microsoft repository GPG keys:
+* Download Microsoft repository GPG keys:
 
 ```
 wget -q "[https://packages.microsoft.com/config/ubuntu/$(lsb_release -rs)/packages-microsoft-prod.deb](https://packages.microsoft.com/config/ubuntu/$(lsb_release%20-rs)/packages-microsoft-prod.deb)"
 ```
 * Register the Microsoft Repository GPG Keys:
 
-`sudo dpkg -i packages-microsoft-prod.deb`
+```
+sudo dpkg -i packages-microsoft-prod.deb
+```
  
 * Update the list of packages after adding packages.microsoft.com:
 
-`sudo apt-get -y update`
+```
+sudo apt-get -y update
+```
 
 * Install PowerShell:
 
-`sudo apt-get -y install powershell`
+```
+sudo apt-get -y install powershell
+```
+
+# How-To Install ZHLBitWarden PowerShell Module
+The ZHLBitWarden PowerShell module can be installed in the following locations:
+
+| Path                                                        |
+|-------------------------------------------------------------|
+| ./ZHLBitWarden.psm1                                         |
+| /$($HOME)/.local/share/powershell/Modules/ZHLBitWarden.psm1 |
+| /usr/local/share/powershell/Modules/ZHLBitWarden.psm1       |
+
+I recommend placing the PowerShell module in BitWarden's root directory of '/opt/bitwarden' as the PowerShell scripts assume that is where they'll reside. If the PowerShell module resides within '/opt/bitwarden', it'll be successfully imported.
+
+* Browse to the Module's GitHub Repository: 
+* Copy its contents
+* SSH into your BitWarden server if not done so already. 
+* Create the PowerShell Module File:
+
+```
+sudo nano /opt/bitwarden/ZHLBitWarden.psm1
+```
+
+* Paste the contents of the module from GitHub within this file and save it.
+
+# How-To Automate SSL Renewal:
+## Requirements
+These instructions assume you've followed these steps:
+* How-To Install PWSH
+* How-To Install ZHLBitWarden PowerShell Module
+* How-To Configure Email Notifications (Optional)
+
+This will vary upon your organization/environment but if you were using Let's Encrypt with an ACME Challenger like myself, you would follow these instructions.
+
+The provided PowerShell script will perform the necessary checks to verify if it has everything needed in order to proceed with the SSL renewal. 
+
+## Step 1. Create PowerShell Script
+* Browse to update-bitwardenSSL.ps1 PowerShell Script within GitHub 
+* Copy the contents of said file
+* SSH into your BitWarden server if not done so already
+* Create the update-bitwardenSSL.ps1 file by running the following command:
+
+```
+sudo nano /opt/bitwarden/update-bitwardenSSL.ps1
+```
+
+* Paste the contents from GitHub into said file and save it.
+
+## Step 2. Automate SSL Renewal via Cronjob
+* Open Crontab by running the following command:
+
+```
+sudo crontab -e
+```
+
+* Add the following line to run the script twice a day at midnight and at noon:
+
+```
+0       0,12    *       *       *       sleep "$(expr "$RANDOM" / 10)"; /usr/bin/pwsh -File "/opt/bitwarden/update-bitwardenSSL.ps1"
+```
+
+* If you followed 'How-To Configure Email Notifications (Optional)', your version of running the script may look like this (with obviously a different Email):
+
+```
+0       0,12    *       *       *       sleep "$(expr "$RANDOM" / 10)"; /usr/bin/pwsh -File "/opt/bitwarden/update-bitwardenSSL.ps1" -SendEmail -EmailAddresses 'zack@zackshomelab.com'
+```
  
-## Step 2. Create Backup Service Account
+* Save the file
+
+# How-To Automate Backups
+## Requirements
+These instructions assume you've followed these steps:
+* How-To Install PWSH
+* How-To Install ZHLBitWarden PowerShell Module
+* How-To Configure Email Notifications (Optional)
+
+This will also vary by your organization as some people have a dedicated SAN, NAS, or File Server for backups. In my example, I'll just be demonstrating the overview of how to configure backups. You'll have to adjust the Folder Mapping to your organization's requirements (i.e., I mount the file share to the server to directly copy backups to my file server, your way of mounting may be different than my example).
+* NOTE: Step 2 through 7 are examples of 'how' to create a service account, create a network share, and mount the share to Linux. If you know how to do this, you can skip to Step 8 but it is required to get the backup script to work. (Well, you can store the backups locally but that's a dumb idea)
+* Before we begin, the script that I use for Automated Backups is wrote in PowerShell as PowerShell can be used between different OSes. So, if you deploy BitWarden in Windows, you'll only need to adjust a few functions to get it compatible with Windows. 
+ 
+## Step 1. Create Backup Service Account
 * This will vary on your environment/organization. I tend to create dedicated backup service accounts for each service. So, I'll be creating an Active Directory user named backup_bitwarden which will be used later.
 
 ![image](https://user-images.githubusercontent.com/107972707/209605474-050e7045-4f74-4dd2-82cc-506c3138c82b.png)
@@ -86,7 +179,7 @@ wget -q "[https://packages.microsoft.com/config/ubuntu/$(lsb_release -rs)/packag
 
 ![image](https://user-images.githubusercontent.com/107972707/209605526-ffaea938-7b65-43c3-866f-6f67a8025f08.png)
 
-## Step 3. Create Network Share for Backups
+## Step 2. Create Network Share for Backups
 * This will definitely vary by environment/organization. In my example, I'll be creating a network share on backups.zackshomelab.com and give our service account access to said share. 
 * First, I'll need to create a folder and share it
 * Below, I've created a backups-bitwarden folder
@@ -144,42 +237,58 @@ wget -q "[https://packages.microsoft.com/config/ubuntu/$(lsb_release -rs)/packag
 * Click Save changes
 * Depending on your environment, you may want to add more accounts. (not shown is me adding the 'Administrators' group back to the share for access as well)
 
-## Step 4. Install AutoFS & Cifs-Utils
+## Step 3. Install AutoFS & Cifs-Utils
 * AutoFS & Cifs-Utils are the required packages to mount network shares on Ubuntu.
 * While SSH'd into your BitWarden server as a sudoer user, install the following packages:
 
-`sudo apt-get -y install autofs cifs-utils`
+```
+sudo apt-get -y install autofs cifs-utils
+```
  
 * Enable AutoFS on boot:
 
-`sudo systemctl enable autofs`
+```
+sudo systemctl enable autofs
+```
  
 * Create a directory that will be used to mount your network share:
 
-`sudo mkdir /backups`
+```
+sudo mkdir /backups
+```
  
 * Give root ownership of said directory:
 
-`sudo chown root:root /backups`
+```
+sudo chown root:root /backups
+```
  
 * Set appropriate permissions:
 
-`sudo chmod 600 /backups`
+```
+sudo chmod 600 /backups
+```
  
-## Step 5. Create Authentication File for Network Share
+## Step 4. Create Authentication File for Network Share
 * Your mount point will require permissions. This step will store the credentials of your network share and be used for mounting of said network share.
 * Create the authentication file:
 
-`sudo touch /etc/auto.backups.auth`
+```
+sudo touch /etc/auto.backups.auth
+```
  
 * Set the permissions of the file:
 
-`sudo chown root:root /etc/auto.backups.auth && sudo chmod 600 /etc/auto.backups.auth`
+```
+sudo chown root:root /etc/auto.backups.auth && sudo chmod 600 /etc/auto.backups.auth
+```
  
-## Step 6. Populate Authentication File
+## Step 5. Populate Authentication File
 * Open your authentication file that was created:
 
-`sudo nano /etc/auto.backups.auth`
+```
+sudo nano /etc/auto.backups.auth
+```
  
 * Replace the values to match your share/environment:
 
@@ -191,19 +300,25 @@ domain=zackshomelab.com
  
 * Save the file
 
-## Step 7. Create AutoFS Mount File
+## Step 6. Create AutoFS Mount File
 * Open the following file (it should be empty):
 
-`sudo nano /etc/auto.master.d/backup.autofs`
+```
+sudo nano /etc/auto.master.d/backup.autofs
+```
  
 * Paste the following into the file
 
-`/-    /etc/auto.backups   --timeout=300 --ghost`
+```
+/-    /etc/auto.backups   --timeout=300 --ghost
+```
  
 * Save the file
 * Now, we'll need to create the /etc/auto.backups file mentioned above:
 
-`sudo nano /etc/auto.backups`
+```
+sudo nano /etc/auto.backups
+```
 
 * Paste the following (you will need to update this to match your environment):
 
@@ -216,29 +331,37 @@ domain=zackshomelab.com
 
 * Restart AutoFS:
 
-`sudo systemctl restart autofs`
+```
+sudo systemctl restart autofs
+```
  
 * Validate if the connection worked by creating a test.txt file:
 
-`sudo touch /backups/test.txt`
+```
+sudo touch /backups/test.txt
+```
  
 * Open your file server to see if you can see the test.txt file:
 
 ![image](https://user-images.githubusercontent.com/107972707/209606017-a9c3c643-e9e5-4903-be62-7e61e4d99342.png)
 
-## Step 8. Create PowerShell Backup Script
+## Step 7. Create PowerShell Backup Script
 * Create the PowerShell script file by running the following command:
 
-`sudo nano /opt/bitwarden/backup-bitwarden.ps1`
+```
+sudo nano /opt/bitwarden/backup-bitwarden.ps1
+```
  
 * Paste the following PowerShell code found here: https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/backup-bitwarden.ps1
 * Save the file
 
-## Step 9. Create Password File for Encryption
+## Step 8. Create Password File for Encryption
 * The script uses a password file to encrypt the zipped archives. 
 * Create the password file by running this command:
 
-`sudo nano /opt/bitwarden/password_file`
+```
+sudo nano /opt/bitwarden/password_file
+```
  
 * Input the password you'd like to use for encryption and document your password in your BitWarden vault.
 * Save the file
@@ -264,11 +387,13 @@ sudo /usr/bin/pwsh -File "/opt/bitwarden/backup-bitwarden.ps1" -PasswordFile /op
 
 ![image](https://user-images.githubusercontent.com/107972707/209606132-c5a6f8a8-34e3-4ea1-80a6-e945217b4521.png)
 
-## Step 10. Creating Cronjobs
+## Step 9. Creating Cronjobs
 * We've validated the success of the backup script working. It's time to create two cronjobs to autonomously create said backups. 
 * Open crontab:
 
-`sudo crontab -e`
+```
+sudo crontab -e
+```
  
 * Add the following lines:
  
@@ -298,7 +423,9 @@ sudo /usr/bin/pwsh -File "/opt/bitwarden/backup-bitwarden.ps1" -PasswordFile /op
 * This PowerShell script assumes you have the backup-bitwarden.ps1 script up and working.
 * Create the following PowerShell script:
 
-`sudo nano /opt/bitwarden/update-bitwarden.ps1`
+```
+sudo nano /opt/bitwarden/update-bitwarden.ps1
+```
  
 * Retrieve the PowerShell code from here: https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/update-bitwarden.ps1
 * Paste the code into the script
@@ -308,7 +435,9 @@ sudo /usr/bin/pwsh -File "/opt/bitwarden/backup-bitwarden.ps1" -PasswordFile /op
 * To automatically check/apply updates on a weekly basis, follow these steps
 * Open crontab:
 
-`sudo crontab -e`
+```
+sudo crontab -e
+```
  
 * Add the following line:
 
@@ -329,7 +458,9 @@ sudo /usr/bin/pwsh -File "/opt/bitwarden/backup-bitwarden.ps1" -PasswordFile /op
 * This PowerShell script assumes you have the backup-bitwarden.ps1 script up and working.
 * Create the following PowerShell script:
 
-`sudo nano /opt/bitwarden/restore-bitwarden.ps1`
+```
+sudo nano /opt/bitwarden/restore-bitwarden.ps1
+```
  
 * Retrieve the PowerShell code from here: https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/restore-bitwarden.ps1
 * Paste the code into the script
@@ -338,7 +469,9 @@ sudo /usr/bin/pwsh -File "/opt/bitwarden/backup-bitwarden.ps1" -PasswordFile /op
 ## Step 2. Run the PowerShell Script
 * In this example, I'll restore from an incremental backup:
 
-`sudo /usr/bin/pwsh -File "/opt/bitwarden/restore-bitwarden.ps1" -PasswordFile /opt/bitwarden/password_file -BackupFile '/backups/BitWardenBackup-2022-12-26_23-24-39.tar.gpg'`
+```
+sudo /usr/bin/pwsh -File "/opt/bitwarden/restore-bitwarden.ps1" -PasswordFile /opt/bitwarden/password_file -BackupFile '/backups/BitWardenBackup-2022-12-26_23-24-39.tar.gpg'
+```
 
 * The output:
 
