@@ -45,7 +45,8 @@
 * * Step 1. Create PowerShell Script
 * * Step 2. Run PowerShell Script
 
-# How-To Install PWSH
+# Requirements
+## How-To Install PWSH
 PowerShell is required to run said scripts. Follow these instructions if you do NOT have PowerShell installed on your Virtual Machine. Otherwise, you may skip to 'How-To Install ZHLBitWarden PowerShell Module'
 
 * Update the list of packages:
@@ -89,7 +90,7 @@ sudo apt-get -y update
 sudo apt-get -y install powershell
 ```
 
-# How-To Install ZHLBitWarden PowerShell Module
+## How-To Install ZHLBitWarden PowerShell Module
 The ZHLBitWarden PowerShell module can be installed in the following locations:
 
 | Path                                                        |
