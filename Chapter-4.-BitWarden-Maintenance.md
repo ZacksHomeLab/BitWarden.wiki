@@ -258,12 +258,47 @@ To utilize security defaults within your organization, a Mail Flow connector may
 
 ## Option 2. Send Email with Authentication
 
-### Step 1. Create Shared Mailbox.
-Follow [Step 1. Create Shared Mailbox](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-1-create-shared-mailbox). under [Option 1. Send Email without Authentication](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#option-1-send-email-without-authentication).
+### Step 1. Create Shared Mailbox with Password
+* You can give your shared mailbox a password for authentication. However, this will vary depending on your setup. Some organizations may have Azure AD Connect deployed on-premises which may not allow Password Sync from OFF365 to On-Premises. In other words, you may need to do this via Active Directory rather than OFF365. As I have password sync enabled for both directions within OFF365 and on-premises, I'm able to achieve this objective through OFF365. 
+
+* Open Exchange Admin Center: https://admin.exchange.microsoft.com/#/
+* On the left-hand side, expand **Recipients** and select **Mailboxes**:
+
+![image](https://user-images.githubusercontent.com/107972707/212973210-259ac360-913c-4695-9e78-b0a7e8e32011.png)
+
+* Click 'Add a shared mailbox':
+
+![image](https://user-images.githubusercontent.com/107972707/212799900-b92a76db-f875-499f-a559-7944e25583d2.png)
+
+* Give the Mailbox a display name, and Email Address (e.g., BitWarden an bitwarden@mycompany.com)
+* Click Create
+
+![image](https://user-images.githubusercontent.com/107972707/212800010-bd6b5cc3-80af-44fa-88cf-003fc72b708f.png)
 
 ### Step 2. Hide Mailbox from GAL (Optional)
 This step is optional.
 Follow [Step 2. Hide Mailbox from GAL (Optional)](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-2-hide-mailbox-from-gal-optional). under [Option 1. Send Email without Authentication](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#option-1-send-email-without-authentication).
+
+### Step 3. Add Password to Shared Mailbox
+NOTE: This will vary upon organization. If you have one-way password synchronization to OFF365, the shared mailbox will need to be created as an Active Directory user within your Active Directory. If you have password synchronization from both OFF365 & Active Directory, you'll be able to set the password in Microsoft Admin Center. In my example, I have password synchronization from OFF365 to On-Premises and vice-versa. 
+* Log into Microsoft 365 Admin Center: https://admin.microsoft.com/#/homepage
+* On the left-hand side, expand **Users** and select **Active Users**:
+
+![image](https://user-images.githubusercontent.com/107972707/212974067-e0b4ec38-7169-4c47-8775-aa499b29bdb6.png)
+
+* Left-click the Shared Mailbox you created in Step 1:
+
+![image](https://user-images.githubusercontent.com/107972707/212974200-e927c349-9fb7-43f2-8e88-f187db4d59a2.png)
+
+* Select **Reset password** under the Shared Mailbox's display name:
+
+![image](https://user-images.githubusercontent.com/107972707/212974303-1d9a9389-45f6-47af-9cae-ce4a012057b9.png)
+
+* Select **Automatically create a password**, uncheck the other options, and click Reset Password:
+
+![image](https://user-images.githubusercontent.com/107972707/212974467-74a89815-1739-44d9-8a87-a661dd0e0cec.png)
+
+* Save the password within BitWarden's Password Manager and proceed to step 3. NOTE: This password will be used for Step 4. 
 
 ### Step 3. Update External DNS Record
 Follow [Step 3. Update External DNS Record](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-3-update-external-dns-record). under [Option 1. Send Email without Authentication](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#option-1-send-email-without-authentication).
