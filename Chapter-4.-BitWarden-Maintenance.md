@@ -16,10 +16,12 @@
 * * For deployment instructions, follow the steps mentioned in this document under 'How-To Automate Software Updates/Upgrades'
 
 # High-Level Steps:
-* Requirements to Run Scripts
+* [Requirements to Run Scripts](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#requirements)
 * * [How-To Install PWSH](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-install-pwsh)
 * * [How-To Install ZHLBitWarden PowerShell Module](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-install-zhlbitwarden-powershell-module)
 * * [How-To Configure Email Notifications (Optional)](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-configure-email-notifications-optional)
+* * * [Option 1. Send Email without Authentication](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#option-1-send-email-without-authentication)
+* * * Option 2. Send Email with Authentication
 
 * [How-To Automate SSL Renewal](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-automate-ssl-renewal)
 * * [Requirements](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#requirements)
@@ -210,8 +212,50 @@ Replace 'yourdomain' with your actual domain. Also, if you used a different mail
 ```
 sudo nano /opt/bitwarden/bwdata/env/global.override.env
 ```
+* Save the file
 
-# How-To Automate SSL Renewal:
+### Step 5. Configure SMTP Relay
+If you have security defaults enabled within your organization, SMTP Auth would be disabled in your organization, and also your newly created mailbox. There are ways to enable SMTP Auth for specific mailboxes but you're bypassing said security defaults. 
+
+To utilize security defaults within your organization, a Mail Flow connector can be created to send Email from On-premises to Microsoft's servers.
+
+* Log into Exchange Admin Center: https://admin.exchange.microsoft.com/#/
+* Expand Mail flow and select Connectors:
+
+![image](https://user-images.githubusercontent.com/107972707/212807401-9063c9fe-d974-493c-9393-070306ea10b9.png)
+
+* If there are no connectors listed from your organization's email server to OFF365, Select Add a Connector:
+
+![image](https://user-images.githubusercontent.com/107972707/212807476-6c1fbbb2-ed92-437c-bea5-ba81b174ecbb.png)
+
+* * New Connector
+* * * Connection from: Your Organization's email server
+* * * Click Next:
+
+![image](https://user-images.githubusercontent.com/107972707/212807730-7ad2dfed-8098-438f-9b2c-d053f8eeccfd.png)
+
+* * Connector Name
+* * * Name: On-Premises to OFF365
+* * * What do you want to do after connector is saved?
+* * * * Turn it on: Check
+* * * * Retain internal Exchange email headers (recommended): Check
+* * * Click Next:
+
+![image](https://user-images.githubusercontent.com/107972707/212808146-c930c6cb-c16e-4d4a-b06f-710804c47808.png)
+
+* * * Authenticating sent email
+* * * * How should Office 365 identify email from your email server?
+* * * * Select 'By verifying that the IP Address of the sending server matches one of the following IP addresses, which belong exclusively to your organization'. Add the IP Address or IP Addresses from Step 3 into this field and click the blue '+' icon:
+
+![image](https://user-images.githubusercontent.com/107972707/212808524-7a8c9687-792e-47c3-8c76-04139cea6576.png)
+
+* * * Review Connector
+* * * * Click Create Connector
+
+![image](https://user-images.githubusercontent.com/107972707/212808601-a7266605-1910-4636-a48d-e75b3c5fb427.png)
+
+
+# How-To Automate SSL Renewal
 ## Requirements
 These instructions assume you've followed these steps:
 * [How-To Install PWSH](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-install-pwsh)
