@@ -655,9 +655,9 @@ sudo crontab -e
 0       4       *       *       7      /usr/bin/pwsh -File "/opt/bitwarden/update-bitwarden.ps1" -PasswordFile /opt/bitwarden/password_file -FinalBackupLocation /backups -LogFile /opt/bitwarden/update-bitwarden.log -SendEmail -EmailAddresses 'your_email@yourdomain.com'
 ```
 
-* If you configured your SMTP settings for email notifications, you'll get an email notification like so (these are placeholder values):
+* If you configured your SMTP settings for email notifications, you'll get an email notification like so (this is obviously an email with empty values):
 
-![image](https://user-images.githubusercontent.com/107972707/209606379-a864dc9f-0b25-4198-81ae-3f77aeb9da5a.png)
+![image](https://user-images.githubusercontent.com/107972707/212813969-f85b2ff1-0e3d-4880-b51e-42253a560319.png)
 
 # How-To Restore From a Backup
 ## Requirements
