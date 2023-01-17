@@ -21,7 +21,7 @@
 * * [How-To Install ZHLBitWarden PowerShell Module](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-install-zhlbitwarden-powershell-module)
 * * [How-To Configure Email Notifications (Optional)](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-configure-email-notifications-optional)
 * * * [Option 1. Send Email without Authentication](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#option-1-send-email-without-authentication)
-* * * Option 2. Send Email with Authentication
+* * * [Option 2. Send Email with Authentication](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#option-2-send-email-with-authentication)
 
 * [How-To Automate SSL Renewal](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-automate-ssl-renewal)
 * * [Requirements](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#requirements)
@@ -309,7 +309,7 @@ This will vary upon your organization/environment but if you were using Let's En
 The provided PowerShell script will perform the necessary checks to verify if it has everything needed in order to proceed with the SSL renewal. 
 
 ## Step 1. Create PowerShell Script
-* Browse to update-bitwardenSSL.ps1 PowerShell Script within GitHub 
+* [Browse to update-bitwardenSSL.ps1 PowerShell Script within GitHub ](https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/scripts/update-bitwardenSSL.ps1)
 * Copy the contents of said file
 * SSH into your BitWarden server if not done so already
 * Create the update-bitwardenSSL.ps1 file by running the following command:
@@ -344,11 +344,11 @@ sudo crontab -e
 # How-To Automate Backups
 ## Requirements
 These instructions assume you've followed these steps:
-* How-To Install PWSH
-* How-To Install ZHLBitWarden PowerShell Module
-* How-To Configure Email Notifications (Optional)
+* [How-To Install PWSH](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-install-pwsh)
+* [How-To Install ZHLBitWarden PowerShell Module](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-install-zhlbitwarden-powershell-module)
+* [How-To Configure Email Notifications (Optional)](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-configure-email-notifications-optional)
 
-This will also vary by your organization as some people have a dedicated SAN, NAS, or File Server for backups. In my example, I'll just be demonstrating the overview of how to configure backups. You'll have to adjust the Folder Mapping to your organization's requirements (i.e., I mount the file share to the server to directly copy backups to my file server, your way of mounting may be different than my example).
+This will vary by your organization as some people have a dedicated SAN, NAS, or File Server for backups. In my example, I'll just be demonstrating the overview of how to configure backups. You'll have to adjust the Folder Mapping to your organization's requirements (i.e., I mount the file share to the server to directly copy backups to my file server, your way of mounting may be different than my example).
 * NOTE: Step 2 through 7 are examples of 'how' to create a service account, create a network share, and mount the share to Linux. If you know how to do this, you can skip to Step 8 but it is required to get the backup script to work. (Well, you can store the backups locally but that's a dumb idea)
 * Before we begin, the script that I use for Automated Backups is wrote in PowerShell as PowerShell can be used between different OSes. So, if you deploy BitWarden in Windows, you'll only need to adjust a few functions to get it compatible with Windows. 
  
@@ -580,9 +580,9 @@ sudo /usr/bin/pwsh -File "/opt/bitwarden/backup-bitwarden.ps1" -PasswordFile /op
 ```
 sudo crontab -e
 ```
- 
+
 * Add the following lines:
- 
+
 ```
 # This line performs a full backup at midnight everyday.
 # Password file location: /opt/bitwarden/password_file
@@ -600,9 +600,17 @@ sudo crontab -e
 0       1-23       *       *       *       /usr/bin/pwsh -File "/opt/bitwarden/backup-bitwarden.ps1" -PasswordFile /opt/bitwarden/password_file -FinalBackupLocation /backups -Incremental -days 14 -LogFile /opt/bitwarden/backup-bitwarden.log
 ```
 
-* Example of my crontab:
+* If you've followed [How-To Configure Email Notifications (Optional)](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-configure-email-notifications-optional) you would add the notifications within the above cronjobs, like so:
 
-![image](https://user-images.githubusercontent.com/107972707/209606188-96cc100d-586f-4566-ac14-67af7df5c274.png)
+```
+# Incremental Backups
+0       1-23       *       *       *       /usr/bin/pwsh -File "/opt/bitwarden/backup-bitwarden.ps1" -PasswordFile /opt/bitwarden/password_file -FinalBackupLocation /backups -Incremental -days 14 -LogFile /opt/bitwarden/backup-bitwarden.log -SendEmail -EmailAddresses 'your_email@yourdomain.com'
+
+# Full Backups
+0       0       *       *       *       /usr/bin/pwsh -File "/opt/bitwarden/backup-bitwarden.ps1" -PasswordFile /opt/bitwarden/password_file -FinalBackupLocation /backups -All -days 14 -LogFile /opt/bitwarden/backup-bitwarden.log -SendEmail -EmailAddresses 'your_email@yourdomain.com'
+```
+
+* Save the file
 
 # How-To Automate Software Updates/Upgrades
 ## Requirements
@@ -612,14 +620,14 @@ These instructions assume you've followed these steps:
 * [How-To Configure Email Notifications (Optional)](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-configure-email-notifications-optional)
 
 ## Step 1. Create PowerShell Script
-* This PowerShell script assumes you have the backup-bitwarden.ps1 script up and working.
+* This PowerShell script assumes you have the backup-bitwarden.ps1 script up and running.
 * Create the following PowerShell script:
 
 ```
 sudo nano /opt/bitwarden/update-bitwarden.ps1
 ```
  
-* Retrieve the PowerShell code from here: https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/update-bitwarden.ps1
+* [Retrieve update-bitwarden.ps1 from GitHub](https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/scripts/update-bitwarden.ps1)
 * Paste the code into the script
 * Save the file
  
@@ -641,7 +649,13 @@ sudo crontab -e
 0       4       *       *       7      /usr/bin/pwsh -File "/opt/bitwarden/update-bitwarden.ps1" -PasswordFile /opt/bitwarden/password_file -FinalBackupLocation /backups -LogFile /opt/bitwarden/update-bitwarden.log
 ```
 
-* Examples of the update script working (after you configure the Send-Email function, you would get an email like so upon successful update (these are placeholder values):
+* If you've followed [How-To Configure Email Notifications (Optional)](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-configure-email-notifications-optional) you would add the notifications within the above cronjob, like so:
+
+```
+0       4       *       *       7      /usr/bin/pwsh -File "/opt/bitwarden/update-bitwarden.ps1" -PasswordFile /opt/bitwarden/password_file -FinalBackupLocation /backups -LogFile /opt/bitwarden/update-bitwarden.log -SendEmail -EmailAddresses 'your_email@yourdomain.com'
+```
+
+* If you configured your SMTP settings for email notifications, you'll get an email notification like so (these are placeholder values):
 
 ![image](https://user-images.githubusercontent.com/107972707/209606379-a864dc9f-0b25-4198-81ae-3f77aeb9da5a.png)
 
@@ -652,14 +666,14 @@ These instructions assume you've followed these steps:
 * [How-To Install ZHLBitWarden PowerShell Module](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-install-zhlbitwarden-powershell-module)
 
 ## Step 1. Create PowerShell Script
-* This PowerShell script assumes you have the backup-bitwarden.ps1 script up and working.
+* This PowerShell script assumes you have backup-bitwarden.ps1 script up and running.
 * Create the following PowerShell script:
 
 ```
 sudo nano /opt/bitwarden/restore-bitwarden.ps1
 ```
  
-* Retrieve the PowerShell code from here: https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/restore-bitwarden.ps1
+* [Retrieve update-bitwarden.ps1 from GitHub](https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/scripts/restore-bitwarden.ps1)
 * Paste the code into the script
 * Save the file
  
