@@ -17,8 +17,8 @@
 
 # High-Level Steps:
 * Requirements to Run Scripts
-* * How-To Install PWSH
-* * How-To Install ZHLBitWarden PowerShell Module
+* * [How-To Install PWSH](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-install-pwsh)
+* * [How-To Install ZHLBitWarden PowerShell Module](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-install-zhlbitwarden-powershell-module)
 * * How-To Configure Email Notifications (Optional)
 
 * How-To Automate SSL Renewal
