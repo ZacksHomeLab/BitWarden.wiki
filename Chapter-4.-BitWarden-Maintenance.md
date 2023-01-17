@@ -113,6 +113,103 @@ sudo nano /opt/bitwarden/ZHLBitWarden.psm1
 * Paste the contents of the module from GitHub within this file and save it.
 
 ## How-To Configure Email Notifications (Optional)
+The PowerShell scripts will utilize your BitWarden's Email Configuration in order to send Emails. So, if you have Email Configured within BitWarden, you can utilize the Email notification functionality within said scripts. All you need to do is add the '-SendEmail' switch and provide an Email Address within -EmailAddresses. 
+
+* The Email Settings for BitWarden are in the following location:
+
+```
+/opt/bitwarden/bwdata/env/global.override.env
+```
+
+* The following values are important for your Email Sending:
+
+| Variables                            |
+|--------------------------------------|
+| globalSettings__mail__smtp__host     |
+| globalSettings__mail__smtp__port     |
+| globalSettings__mail__smtp__ssl      |
+| globalSettings__mail__smtp__username |
+| globalSettings__mail__smtp__password |
+
+There are multiple approaches in sending Email. You can do the following:
+* Option 1: Use an account that does NOT have a password (e.g., Shared Mailbox). 
+* * This setup requires more work but doesn't require a password for an email account. 
+* Option 2: Use an account that has an Email & Password
+* * This approach requires less tinkering to get working as you do not need to mess with DNS records
+
+I'll demonstrate how to configure both from the OFF365 perspective. 
+
+## Option 1. Send Email without Authentication
+This option will utilize your DNS SPF Records to send Emails on behalf of you. (Note, you may be blocked from doing this in your own home network if you are using this as a self-hosted option on your computer/server. My ISP does NOT allow this.)
+
+### Step 1. Create Shared Mailbox
+* We will utilize a Shared Mailbox to send emails as it does NOT require a license and you do not need to configure any passwords. 
+* Open Microsoft Exchange Admin Center: https://admin.exchange.microsoft.com/#/mailboxes
+* Click 'Add a shared mailbox':
+
+![image](https://user-images.githubusercontent.com/107972707/212799900-b92a76db-f875-499f-a559-7944e25583d2.png)
+
+* Give the Mailbox a display name, and Email Address (e.g., BitWarden an bitwarden@mycompany.com)
+* Click Create
+
+![image](https://user-images.githubusercontent.com/107972707/212800010-bd6b5cc3-80af-44fa-88cf-003fc72b708f.png)
+
+### Step 2. Hide Mailbox from GAL (Optional)
+I personally do not like having my Service Inboxes viewable within the Global Address List. If you do not either, follow these steps!
+* Once you've created your shared mailbox, select it to open its settings.
+* Within the General Tab, click 'Manage hide from GAL':
+
+![image](https://user-images.githubusercontent.com/107972707/212800197-ea090c19-bae6-4e79-850f-c5b26a6d1a6b.png)
+
+* Select On and click Save
+
+![image](https://user-images.githubusercontent.com/107972707/212800231-fa49363d-841a-4bad-be8e-a35797b1633a.png)
+
+### Step 3. Update External DNS Record
+If you do NOT update your DNS records, your Email will more than likely be marked as Spam. If you have a proper DMARC implementation, you will NOT see these emails at all (assuming the policy is set to 'reject'). So, it's very important to configure your SPF record for your IP Address. 
+
+* I use CloudFlare for my external DNS, you may be using something different. However, the approach is the same. You'll need access to your DNS SPF record for your domain. 
+* What do I need? You'll need your external IP Address. Some companies may have one, two, or a range of IP Addresses that their organization uses. You'll need to add these IP Addresses to your SPF DNS Record in order to authenticate sending Email from your On-Premises network. 
+* (If you are on your home network, you can simply go to a website like https://ipchicken.com to view your IP)
+* Once you have your IP Addresses, browse to your DNS Provider (in my case, that'll be CloudFlare)
+* The root TXT record typically contains your SPF record, like so:
+
+![image](https://user-images.githubusercontent.com/107972707/212801095-00013d99-2f11-41bc-823e-b8cea1071a86.png)
+
+* If I wanted to add a range of IP Addresses to my TXT record, I would create a SPF Record like so:
+
+```
+v=spf1 ip4:123.123.123.0/24 include:spf.protection.outlook.com ~all
+```
+
+The above TXT Record allows IP Addresses 123.123.123.1-123.123.123.254 to send emails on behalf of my domain. NOTE: I highly recommend to copy/paste your TXT record in a syntax checker before pressing Save. A SPF Syntax checker can be found here: https://vamsoft.com/support/tools/spf-syntax-validator
+
+![image](https://user-images.githubusercontent.com/107972707/212801460-0b0a007a-418f-4567-92c6-7bffcca0c407.png)
+
+### Step 4. Update BitWarden Global Environment Settings
+This step assumes you've done the following:
+* Created a Shared Mailbox
+* Added your IP Addresses into your TXT Record
+
+* The PowerShell Scripts will gather the appropriate SMTP settings found in this file:
+```
+/opt/bitwarden/bwdata/env/global.override.env
+```
+* You will need to configure the following settings in the above file:
+Replace 'yourdomain' with your actual domain. Also, if you used a different mailbox other than bitwarden@yourdomain.com, replace that as well.
+
+| Variables                            | Values                                     |
+|--------------------------------------|--------------------------------------------|
+| globalSettings__mail__smtp__host     | yourdomain-com.mail.protection.outlook.com |
+| globalSettings__mail__smtp__port     | 25                                         |
+| globalSettings__mail__smtp__ssl      | false                                      |
+| globalSettings__mail__smtp__username | bitwarden@yourdomain.com                   |
+
+* Open the global environments file and apply your values:
+
+```
+sudo nano /opt/bitwarden/bwdata/env/global.override.env
+```
 
 # How-To Automate SSL Renewal:
 ## Requirements
