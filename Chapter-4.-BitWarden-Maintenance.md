@@ -21,7 +21,7 @@
 * * [How-To Install ZHLBitWarden PowerShell Module](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-install-zhlbitwarden-powershell-module)
 * * How-To Configure Email Notifications (Optional)
 
-* How-To Automate SSL Renewal
+* [How-To Automate SSL Renewal](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-automate-ssl-renewal)
 * * [Requirements](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#requirements)
 * * [Step 1. Create PowerShell Script](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-1-create-powershell-script)
 * * [Step 2. Automate SSL Renewal via Cronjob](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-2-automate-ssl-renewal-via-cronjob)
@@ -37,13 +37,13 @@
 * * [Step 8. Create Password File for Encryption](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-8-create-password-file-for-encryption)
 * * [Step 9. Create Cronjob for Automated Backups](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-9-creating-cronjobs)
 * [How-To Automate Software Updates/Upgrades](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-automate-software-updatesupgrades)
-* * Requirements
-* * Step 1. Create PowerShell Script
+* * [Requirements](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#requirements-3)
+* * [Step 1. Create PowerShell Script](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-1-create-powershell-script-1)
 * * Step 2. Create Cronjob for Automated Updates
-* How-To Restore from Backups
-* * Requirements
-* * Step 1. Create PowerShell Script
-* * Step 2. Run PowerShell Script
+* [How-To Restore from Backups](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-restore-from-a-backup)
+* * [Requirements](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#requirements-4)
+* * [Step 1. Create PowerShell Script](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-1-create-powershell-script-2)
+* * [Step 2. Run PowerShell Script](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-2-run-the-powershell-script)
 
 # Requirements
 ## How-To Install PWSH
@@ -112,11 +112,13 @@ sudo nano /opt/bitwarden/ZHLBitWarden.psm1
 
 * Paste the contents of the module from GitHub within this file and save it.
 
+## How-To Configure Email Notifications (Optional)
+
 # How-To Automate SSL Renewal:
 ## Requirements
 These instructions assume you've followed these steps:
-* How-To Install PWSH
-* How-To Install ZHLBitWarden PowerShell Module
+* [How-To Install PWSH](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-install-pwsh)
+* [How-To Install ZHLBitWarden PowerShell Module](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-install-zhlbitwarden-powershell-module)
 * How-To Configure Email Notifications (Optional)
 
 This will vary upon your organization/environment but if you were using Let's Encrypt with an ACME Challenger like myself, you would follow these instructions.
@@ -438,7 +440,7 @@ sudo nano /opt/bitwarden/update-bitwarden.ps1
 * Paste the code into the script
 * Save the file
  
-## Step 2. Add Cronjob
+## Step 2. Create Cronjob for Automated Updates
 * To automatically check/apply updates on a weekly basis, follow these steps
 * Open crontab:
 
