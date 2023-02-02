@@ -72,7 +72,7 @@ cd ~
 * Download Microsoft repository GPG keys:
 
 ```
-wget -q "https://packages.microsoft.com/config/ubuntu/$(lsb_release -rs)/packages-microsoft-prod.deb"
+sudo wget -q "https://packages.microsoft.com/config/ubuntu/$(lsb_release -rs)/packages-microsoft-prod.deb"
 ```
 * Register the Microsoft Repository GPG Keys:
 
