@@ -303,7 +303,14 @@ yes | sudo cp -Lf /etc/letsencrypt/live/bitwarden.example.com/privkey.pem /opt/b
  
 * Initialize BitWarden:
 
-`/usr/bin/sudo -u bitwarden /opt/bitwarden/bitwarden.sh restart`
+```
+/usr/bin/sudo -u bitwarden /opt/bitwarden/bitwarden.sh restart
+
+# If you get permission issues, switch to the bitwarden user and run the script
+sudo su bitwarden
+cd /opt/bitwarden
+./bitwarden.sh restart
+```
  
 * BitWarden should go through its download process and install the necessary updates/files on the first run.
 * If you followed along, you should now be able to browse to your self-hosted BitWarden instance: https://bitwarden.example.com/ (replace example.com with your domain)
