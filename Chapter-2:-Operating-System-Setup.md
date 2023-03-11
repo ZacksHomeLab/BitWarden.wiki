@@ -140,12 +140,20 @@ Follow your organization's setup process for new VMs or follow the instructions 
 
 ## Step 2a. Set Root Password
 * Type the following command to switch to root:
-`sudo -i`
+```
+sudo -i
+```
 * Set root's password:
-`passwd root`
+```
+passwd root
+```
 
 ## Step 2b. Update / Upgrade Packages
-* Let's upgrade/update our OS: `sudo apt-get -y update && sudo apt-get -y upgrade`
+* Let's upgrade/update our OS: 
+```
+sudo apt-get -y update && sudo apt-get -y upgrade
+```
+
 * Restart all services and click Ok
 
 ![image](https://user-images.githubusercontent.com/107972707/209596385-2a0179d5-7cec-4433-9d19-2cb2be278e1d.png)
@@ -153,50 +161,73 @@ Follow your organization's setup process for new VMs or follow the instructions 
 ## Step 2c. Enable UFW
 * I personally use UFW to manage my OSes firewall. Type the following to enable UFW:
 
-`sudo ufw enable`
+```
+sudo ufw enable
+```
+
 * Verify the status of UFW by running the following: 
 
-`sudo ufw status verbose`
-* The output should be something like:
+```
+sudo ufw status verbose
+```
+
+* The output should be something like
 
 ![image](https://user-images.githubusercontent.com/107972707/209596610-8f186390-1423-43c9-9379-3b738c12305c.png)
 
 ## Step 2d. Enable SSH
 * Adjust this firewall rule to match your network. Since I only use the 1 VLAN, my SSH firewall rule would look like this (in organizations, you may have a dedicated jump box for SSH'ing, this is just an example for my home network):
 
-`sudo ufw allow from 192.168.1.0/24 proto tcp to any port 22`
+```
+sudo ufw allow from 192.168.1.0/24 proto tcp to any port 22
+```
 
 * Reload the firewall:
 
-`sudo ufw reload`
+```
+sudo ufw reload
+```
 
 * Enable SSH on boot:
 
-`sudo systemctl enable ssh`
+```
+sudo systemctl enable ssh
+```
 
 * NOTE: if you are using Hyper-V, you will get Buffer I/O errors as the VM thinks we have a Floppy Disk attached to our VM. To fix the buffer I/o Errors, do the following:
 * * Verify the VM thinks it has a floppy disk attached to it:
 
-`sudo lsmod | grep -i floppy`
+```
+sudo lsmod | grep -i floppy
+```
 
 ![image](https://user-images.githubusercontent.com/107972707/209596863-43cb0288-3e7c-4591-87e4-36870c198c65.png)
 
 * * Open the following file (it should be empty as we're creating a file): 
 
-`sudo nano /etc/modprobe.d/my-blacklist.conf`
+```
+sudo nano /etc/modprobe.d/my-blacklist.conf
+```
+
 * * Add the following line to the file and save it:
 
-`blacklist floppy`
+```
+blacklist floppy
+```
 
 ![image](https://user-images.githubusercontent.com/107972707/209596830-063ed527-7b22-4534-9118-b30e0fae2381.png)
 
 * * Remove the Floppy from the OS:
 
-`sudo rmmod floppy`
+```
+sudo rmmod floppy
+```
 
 * * Try enabling SSH again
 
-`sudo systemctl enable ssh`
+```
+sudo systemctl enable ssh
+```
 
 * At this point, the instructions assume you are ssh'ing into the server rather than viewing it through your hypervisor. 
 
@@ -220,18 +251,24 @@ Follow your organization's setup process for new VMs or follow the instructions 
 
 * Install the above packages:
 
-`sudo apt-get -y install ntp realmd libnss-sss libpam-sss sssd sssd-tools adcli samba-common-bin oddjob oddjob-mkhomedir packagekit`
+```
+sudo apt-get -y install ntp realmd libnss-sss libpam-sss sssd sssd-tools adcli samba-common-bin oddjob oddjob-mkhomedir packagekit
+```
 
 ## Step 2f. Set Hostname
 * In this step, we'll need to set the Fully-Qualified Domain Name of our server. By running the following command (replace example.com with your domain):
 
-`sudo hostnamectl set-hostname zhlbitwarden01.example.com`
+```
+sudo hostnamectl set-hostname zhlbitwarden01.example.com
+```
 
 ## Step 2g. Set TimeZone
 * This will be different for each environment. I will be using my Domain Controller with the PDC Emulator role to manage my time for this server. 
 * Open NTP's configuration file:
 
-`sudo nano /etc/ntp.conf`
+```
+sudo nano /etc/ntp.conf
+```
 
 * Remove the provided time server pools (e.g., pool 0.ubuntu.pool.ntp.org iburst) and replace it with my Domain Controller with the PDC Emulator role:
 
@@ -239,13 +276,17 @@ Follow your organization's setup process for new VMs or follow the instructions 
 
 * Restart NTP:
 
-`sudo systemctl restart ntp`
+```
+sudo systemctl restart ntp
+```
 
 ## Step 2h. Configure SSH
 * This step is moreso for me and will vary by organization and environment. I only allow SSH through my 'server_admin' groups in Active Directory (Active Directory will be added in later steps). So, in preparation, I'll be building the configuration file to disallow the root user and allow my Active Directory Server Admin group SSH Access to said server. 
 * Create a SSH Configuration file (it will be empty):
 
-`sudo nano /etc/ssh/sshd_config.d/allow_ad_groups.conf`
+```
+sudo nano /etc/ssh/sshd_config.d/allow_ad_groups.conf
+```
 
 * To achieve my goal, I'll need to input the following into said file:
 
@@ -260,7 +301,9 @@ AllowGroups "server_admins"
 * Save the file
 * Restart SSH:
 
-`sudo systemctl restart ssh`
+```
+sudo systemctl restart ssh
+```
 
 ## Step 2i. Join Active Directory
 * Note: If you are not using Active Directory, you may skip to Chapter 3)
@@ -273,7 +316,9 @@ sudo realm join example.com --user=account_with_permissions
 
 * Once you've authenticated, run the following command to verify if you're conencted:
 
-`sudo realm list`
+```
+sudo realm list
+```
 
 ## Step 2j. Modify Active Directory Settings
 * This step may be different for each organnization.
@@ -291,7 +336,9 @@ EOF
 ```
 * Enable mkhomedir:
 
-`sudo pam-auth-update --enable mkhomedir`
+```
+sudo pam-auth-update --enable mkhomedir
+```
 
 * The second thing I like to do is creating my own SSSD config as this will allow me to leave/join a server from the domain and keep the changes I make for SSSD (e.g., disabling cached credentials).
 * Create a SSSD config file with changes like so **(GO THROUGH THIS FILE AFTERWARDS AND READ THE COMMENTS AS YOU'LL NEED TO UPDATE THIS FOR YOUR ENVIRONMENT)**:
@@ -330,33 +377,45 @@ EOF
 * (Make the necessary changes by opening the file again and tweak the file to your environment)
 * Set the following permissions to your new SSSD configuration file:
 
-`sudo chmod 600 /etc/sssd/conf.d/example.conf`
+```
+sudo chmod 600 /etc/sssd/conf.d/example.conf
+```
 
 * NOTE: if you are using your Active Directory account, you need to switch to a different user now as you will lose connection otherwise
 * Stop SSSD:
 
-`sudo systemctl stop sssd`
+```
+sudo systemctl stop sssd
+```
 
 * Point SSSD service to your new configuration file:
 
-`sudo sssd --config /etc/sssd/conf.d/example.conf`
+```
+sudo sssd --config /etc/sssd/conf.d/example.conf
+```
 
 * Perform a configuration file check to make sure you didn't have any syntax errors or incorrect values:
 
-`sudo sssctl config-check`
+```
+sudo sssctl config-check
+```
 
 ![image](https://user-images.githubusercontent.com/107972707/209599160-e55b2f82-43f9-446f-af87-8d94bcabc5d3.png)
 
 * Restart SSSD:
 
-`sudo systemctl restart sssd`
+```
+sudo systemctl restart sssd
+```
 
 * NOTE: if sssd hanges, hit ctrl+c and run the above command again.
 
 ## Step 2k. Add Active Directory Groups as Sudoers
 * Run the following command to create your own sudoer's file:
 
-`sudo visudo /etc/sudoers.d/example-domain`
+```
+sudo visudo /etc/sudoers.d/example-domain
+```
 
 * Add your Active Directory Group's who require sudoer access to this server. In my example, I want my Active Directory group 'server_admins' added. 
 * Since I disabled use_fully_qualified_names in my SSSD config, I'll just need to type server_admins as my group name rather than server_admins@example.com.
@@ -369,7 +428,9 @@ EOF
 * Save the file
 * Verify changes by opening a second SSH connection to your server with an account attached to your allowed Active Directory groups and try performing a sudo command like:
 
-`sudo echo "hi"`
+```
+sudo echo "hi"
+```
 
 ![image](https://user-images.githubusercontent.com/107972707/209599553-6c93e409-61f9-4532-9bf5-dbd49930f6e0.png)
 
