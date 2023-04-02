@@ -1,51 +1,51 @@
 # Scripts
 * ZHLBitWarden Module 
-* * [(Link to ZHLBitWarden Module)](https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/modules/ZHLBitWarden/ZHLBitWarden.psm1)
-* * This module is **REQUIRED** for every script mentioned below.
+    * [(Link to ZHLBitWarden Module)](https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/modules/ZHLBitWarden/ZHLBitWarden.psm1)
+    * This module is **REQUIRED** for every script mentioned below.
 * BitWarden Automated SSL Renewal
-* * [(Link to update-bitwardenSSL.ps1)](https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/scripts/update-bitwardenSSL.ps1)
-* * For deployment instructions, follow [How-To Automate SSL Renewal](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-automate-ssl-renewal)
+    * [(Link to update-bitwardenSSL.ps1)](https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/scripts/update-bitwardenSSL.ps1)
+    * For deployment instructions, follow [How-To Automate SSL Renewal](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-automate-ssl-renewal)
 * BitWarden Automated Backups
-* * [(Link to backup-bitwarden.ps1)](https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/scripts/backup-bitwarden.ps1)
-* * For deployment instructions, follow [How-To Automate Backups](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-automate-backups)
+    * [(Link to backup-bitwarden.ps1)](https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/scripts/backup-bitwarden.ps1)
+    * For deployment instructions, follow [How-To Automate Backups](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-automate-backups)
 * BitWarden Restore From Backup
-* * [(Link to restore-bitwarden.ps1)](https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/scripts/restore-bitwarden.ps1)
-* * For deployment instructions, follow [How-To Restore From a Backup](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-restore-from-a-backup)
+    * [(Link to restore-bitwarden.ps1)](https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/scripts/restore-bitwarden.ps1)
+    * For deployment instructions, follow [How-To Restore From a Backup](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-restore-from-a-backup)
 * BitWarden Automated Updates
-* * [(Link to update-bitwarden.ps1)](https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/scripts/update-bitwarden.ps1)
-* * For deployment instructions, follow [How-To Automate Software Updates/Upgrades](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-automate-software-updatesupgrades)
+    * [(Link to update-bitwarden.ps1)](https://github.com/ZacksHomeLab/BitWarden-Scripts/blob/main/scripts/update-bitwarden.ps1)
+    * For deployment instructions, follow [How-To Automate Software Updates/Upgrades](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-automate-software-updatesupgrades)
 
 # High-Level Steps:
 * [Requirements to Run Scripts](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#requirements)
-* * [How-To Install PWSH](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-install-pwsh)
-* * [How-To Install ZHLBitWarden PowerShell Module](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-install-zhlbitwarden-powershell-module)
-* * [How-To Configure Email Notifications (Optional)](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-configure-email-notifications-optional)
-* * * [Option 1. Send Email without Authentication](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#option-1-send-email-without-authentication)
-* * * [Option 2. Send Email with Authentication](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#option-2-send-email-with-authentication)
+    * [How-To Install PWSH](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-install-pwsh)
+    * [How-To Install ZHLBitWarden PowerShell Module](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-install-zhlbitwarden-powershell-module)
+    * [How-To Configure Email Notifications (Optional)](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-configure-email-notifications-optional)
+        * [Option 1. Send Email without Authentication](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#option-1-send-email-without-authentication)
+        * [Option 2. Send Email with Authentication](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#option-2-send-email-with-authentication)
 
 * [How-To Automate SSL Renewal](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-automate-ssl-renewal)
-* * [Requirements](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#requirements)
-* * [Step 1. Install PowerShell Script](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-1-install-powershell-script)
-* * [Step 2. Automate SSL Renewal via Cronjob](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-2-automate-ssl-renewal-via-cronjob)
+    * [Requirements](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#requirements)
+    * [Step 1. Install PowerShell Script](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-1-install-powershell-script)
+    * [Step 2. Automate SSL Renewal via Cronjob](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-2-automate-ssl-renewal-via-cronjob)
 * [How-To Automate Backups](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-automate-backups)
-* * [Requirements](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#requirements-1)
-* * [Step 1. Create Backup Service Account](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-1-create-backup-service-account)
-* * [Step 2. Create Network Share for Backups](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-2-create-network-share-for-backups)
-* * [Step 3. Install AutoFS & Cifs-Utils](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-3-install-autofs--cifs-utils)
-* * [Step 4. Create Authentication File for Network Share](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-4-create-authentication-file-for-network-share)
-* * [Step 5. Populate Authentication File](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-5-populate-authentication-file)
-* * [Step 6. Create AutoFS Mount File](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-6-create-autofs-mount-file)
-* * [Step 7. Install PowerShell Backup Script](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-7-install-powershell-backup-script)
-* * [Step 8. Create Password File for Encryption](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-8-create-password-file-for-encryption)
-* * [Step 9. Create Cronjob for Automated Backups](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-9-creating-cronjobs)
+    * [Requirements](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#requirements-1)
+    * [Step 1. Create Backup Service Account](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-1-create-backup-service-account)
+    * [Step 2. Create Network Share for Backups](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-2-create-network-share-for-backups)
+    * [Step 3. Install AutoFS & Cifs-Utils](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-3-install-autofs--cifs-utils)
+    * [Step 4. Create Authentication File for Network Share](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-4-create-authentication-file-for-network-share)
+    * [Step 5. Populate Authentication File](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-5-populate-authentication-file)
+    * [Step 6. Create AutoFS Mount File](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-6-create-autofs-mount-file)
+    * [Step 7. Install PowerShell Backup Script](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-7-install-powershell-backup-script)
+    * [Step 8. Create Password File for Encryption](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-8-create-password-file-for-encryption)
+    * [Step 9. Create Cronjob for Automated Backups](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-9-creating-cronjobs)
 * [How-To Automate Software Updates/Upgrades](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-automate-software-updatesupgrades)
-* * [Requirements](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#requirements-3)
-* * [Step 1. Install PowerShell Script](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-1-install-powershell-script-1)
-* * [Step 2. Create Cronjob for Automated Updates](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-2-create-cronjob-for-automated-updates)
+    * [Requirements](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#requirements-3)
+    * [Step 1. Install PowerShell Script](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-1-install-powershell-script-1)
+    * [Step 2. Create Cronjob for Automated Updates](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-2-create-cronjob-for-automated-updates)
 * [How-To Restore from Backups](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-restore-from-a-backup)
-* * [Requirements](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#requirements-4)
-* * [Step 1. Install PowerShell Script](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-1-install-powershell-script-2)
-* * [Step 2. Run PowerShell Script](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-2-run-the-powershell-script)
+    * [Requirements](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#requirements-4)
+    * [Step 1. Install PowerShell Script](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-1-install-powershell-script-2)
+    * [Step 2. Run PowerShell Script](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#step-2-run-the-powershell-script)
 
 # Requirements
 ## How-To Install PWSH
@@ -103,9 +103,13 @@ The ZHLBitWarden PowerShell module can be installed in the following locations:
 
 I recommend placing the PowerShell module in BitWarden's root directory of '/opt/bitwarden' as the PowerShell scripts assume that is where they'll reside. If the PowerShell module resides within '/opt/bitwarden', it'll be successfully imported.
 
-* Download ZHLBitWarden.psm1 by running the following command:
+* Download ZHLBitWarden.psm1 by running the following commands:
 ```
-sudo wget https://raw.githubusercontent.com/ZacksHomeLab/BitWarden-Scripts/main/modules/ZHLBitWarden/ZHLBitWarden.psm1 -o /opt/bitwarden/ZHLBitWarden.psm1
+cd /opt/bitwarden
+```
+
+```
+sudo wget https://raw.githubusercontent.com/ZacksHomeLab/BitWarden-Scripts/main/modules/ZHLBitWarden/ZHLBitWarden.psm1
 ```
 * PowerShell Module `ZHLBitWarden.psm1` should reside in `/opt/bitwarden` if you ran the above command.
 
@@ -347,10 +351,14 @@ This will vary upon your organization/environment but if you were using Let's En
 The provided PowerShell script will perform the necessary checks to verify if it has everything needed in order to proceed with the SSL renewal. 
 
 ## Step 1. Install PowerShell Script
-* To download `update-bitwardenSSL.ps1` to your BitWarden's application directory, run the following command:
+* To download `update-bitwardenSSL.ps1` to your BitWarden's application directory, run the following commands:
 
 ```
-sudo wget https://raw.githubusercontent.com/ZacksHomeLab/BitWarden-Scripts/main/scripts/update-bitwardenSSL.ps1 -o /opt/bitwarden/update-bitwardenSSL.ps1
+cd /opt/bitwarden
+```
+
+```
+sudo wget https://raw.githubusercontent.com/ZacksHomeLab/BitWarden-Scripts/main/scripts/update-bitwardenSSL.ps1
 ```
 
 ## Step 2. Automate SSL Renewal via Cronjob
@@ -566,10 +574,14 @@ sudo touch /backups/test.txt
 
 ## Step 7. Install PowerShell Backup Script
 
-* To download `backup-bitwarden.ps1` to your BitWarden's application directory, run the following command:
+* To download `backup-bitwarden.ps1` to your BitWarden's application directory, run the following commands:
 
 ```
-sudo wget https://raw.githubusercontent.com/ZacksHomeLab/BitWarden-Scripts/main/scripts/backup-bitwarden.ps1 -o /opt/bitwarden/backup-bitwarden.ps1
+cd /opt/bitwarden
+```
+
+```
+sudo wget https://raw.githubusercontent.com/ZacksHomeLab/BitWarden-Scripts/main/scripts/backup-bitwarden.ps1
 ```
 
 ## Step 8. Create Password File for Encryption
@@ -652,10 +664,14 @@ These instructions assume you've followed these steps:
 
 ## Step 1. Install PowerShell Script
 * This PowerShell script assumes you have the `backup-bitwarden.ps1` script up and running.
-* To download `update-bitwarden.ps1` to your BitWarden's application directory, run the following command:
+* To download `update-bitwarden.ps1` to your BitWarden's application directory, run the following commands:
 
 ```
-sudo wget https://raw.githubusercontent.com/ZacksHomeLab/BitWarden-Scripts/main/scripts/update-bitwarden.ps1 -o /opt/bitwarden/update-bitwarden.ps1
+cd /opt/bitwarden
+```
+
+```
+sudo wget https://raw.githubusercontent.com/ZacksHomeLab/BitWarden-Scripts/main/scripts/update-bitwarden.ps1
 ```
  
 ## Step 2. Create Cronjob for Automated Updates
