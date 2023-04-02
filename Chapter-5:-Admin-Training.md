@@ -3,25 +3,25 @@ When it comes to new services, I like to summarize the administrative tasks as m
 
 This chapter is broken down into these sections:
 * [Software Maintenance](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#software-maintenance)
-* * [How-To Backup BitWarden](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#how-to-backup-bitwarden)
-* * [How-To Restore from a Backup](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#how-to-restore-from-a-backup)
-* * [How-To Update BitWarden](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#how-to-update-bitwarden)
+    * [How-To Backup BitWarden](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#how-to-backup-bitwarden)
+    * [How-To Restore from a Backup](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#how-to-restore-from-a-backup)
+    * [How-To Update BitWarden](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#how-to-update-bitwarden)
 * [User Management](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#user-management)
-* * [How-To Add New Users](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#how-to-add-new-users)
-* * [How-To Setup Emergency Access](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#how-to-setup-emergency-access)
-* * [How-To Create a Collection](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#how-to-create-a-collection)
-* * [How-To Add User to Collection](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#how-to-add-user-to-collection)
+    * [How-To Add New Users](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#how-to-add-new-users)
+    * [How-To Setup Emergency Access](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#how-to-setup-emergency-access)
+    * [How-To Create a Collection](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#how-to-create-a-collection)
+    * [How-To Add User to Collection](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#how-to-add-user-to-collection)
 * [Software Management](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#software-management)
-* * [How-To Setup BitWarden on Mobile Device](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#how-to-setup-bitwarden-on-mobile-device)
-* * [How-To Setup BitWarden on Browser](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#how-to-setup-bitwarden-on-browser)
-* * [How-To Setup BitWarden on Computer](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#how-to-setup-bitwarden-on-computer)
+    * [How-To Setup BitWarden on Mobile Device](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#how-to-setup-bitwarden-on-mobile-device)
+    * [How-To Setup BitWarden on Browser](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#how-to-setup-bitwarden-on-browser)
+    * [How-To Setup BitWarden on Computer](https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-5:-Admin-Training#how-to-setup-bitwarden-on-computer)
 
 # Software Maintenance
 ## How-To Backup BitWarden
 * These instructions assume you've follwed these instructions in Chapter 4: https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-automate-backups
 * If so, there's a PowerShell script (backup-bitwarden.ps1) that is capable of performing two types of backup processes:
-* * Incremental - Recommended if not performing a software update
-* * All - Recommended if performing a software update
+    * Incremental - Recommended if not performing a software update
+    * All - Recommended if performing a software update
 
 * SSH into your BitWarden server
 * To perform an incremental backup, perform the following command:
@@ -59,8 +59,8 @@ sudo /usr/bin/pwsh -File "/opt/bitwarden/restore-bitwarden.ps1" -PasswordFile /o
 ## How-To Update BitWarden
 * These instructions assume you've followed these instructions in Chapter 4: https://github.com/ZacksHomeLab/BitWarden/wiki/Chapter-4.-BitWarden-Maintenance#how-to-automate-software-updatesupgrades
 * If you followed Chapter 4, you would remember that this is an automated process. However, if an update were to come out on Monday and there's a feature or bug fix that you'd like to implement now, you can perform the following steps to update BitWarden:
-* * SSH into your BitWarden Server
-* * Run the following command to run the PowerShell script to Update Bitwarden:
+    * SSH into your BitWarden Server
+    * Run the following command to run the PowerShell script to Update Bitwarden:
 
 ```
 # Update Password file to your password file's location
@@ -89,8 +89,8 @@ The scenario assumes you need to adjust the number of licenses. You may set a pr
 ![image](https://user-images.githubusercontent.com/107972707/209688656-893dc077-de1c-42fb-a276-6c501504de0f.png)
 
 * Input your Installation ID. This can be found in two locations:
-* * From the admin panel (requires your account to be an admin within BitWarden's Global Environments): https://bitwarden.example.com/admin
-* * From the Global Environments File on the server (sudo nano /opt/bitwarden/bwdata/env/global.override.env)
+    * From the admin panel (requires your account to be an admin within BitWarden's Global Environments): https://bitwarden.example.com/admin
+    * From the Global Environments File on the server (sudo nano /opt/bitwarden/bwdata/env/global.override.env)
 
 * Click Submit
 * Once downloaded, proceed to Step 2.
@@ -114,8 +114,8 @@ The scenario assumes you need to adjust the number of licenses. You may set a pr
 
 ![image](https://user-images.githubusercontent.com/107972707/209689486-cc730d44-b7ff-41bd-b662-468de4104dab.png)
 
-* * Email Address: Input the person's email address, it must be a real email as they will have to verify it upon creation.
-* * User Type:
+    * Email Address: Input the person's email address, it must be a real email as they will have to verify it upon creation.
+    * User Type:
 
 | Role | Description |
 | :--- | :--- |
@@ -125,8 +125,8 @@ The scenario assumes you need to adjust the number of licenses. You may set a pr
 | Owner | Assign this role if the individual will be the sole owner of this application. This role will have the ability to control all aspects of the software. |
 | Custom | You can create your own custom role with this selection. | 
 
-* * Access Control: Select what collection this user has access to (e.g., Maybe the person works in HR and they need access to the 'HR' collection). You can also select if they should have access to passwords or read-only for said collection. 
-* * Click Save (Upon click, the person should receive an email). 
+    * Access Control: Select what collection this user has access to (e.g., Maybe the person works in HR and they need access to the 'HR' collection). You can also select if they should have access to passwords or read-only for said collection. 
+    * Click Save (Upon click, the person should receive an email). 
 * In my example, I'll be creating a user that has access to the 'default collection':
 
 ![image](https://user-images.githubusercontent.com/107972707/209690614-fcd53a3f-1990-4b9b-98d4-2ce605533edb.png)
@@ -147,11 +147,11 @@ The scenario assumes you need to adjust the number of licenses. You may set a pr
 ![image](https://user-images.githubusercontent.com/107972707/209691244-da4023f0-3c01-419b-bf60-01d696c41a3c.png)
 
 * They'll need to do the following upon account creation:
-* * Input their Name
-* * Create a master password
-* * Retype said master password
-* * Type a master password hint
-* * Click Create Account
+    * Input their Name
+    * Create a master password
+    * Retype said master password
+    * Type a master password hint
+    * Click Create Account
 
 ![image](https://user-images.githubusercontent.com/107972707/209691438-99905692-8bf0-487c-b983-3e0e10036c0b.png)
 
