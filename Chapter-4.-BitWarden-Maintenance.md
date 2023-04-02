@@ -134,9 +134,9 @@ The PowerShell scripts will utilize your BitWarden's Email Configuration in orde
 
 There are multiple approaches in sending Email. You can do the following:
 * Option 1: Use an account that does NOT have a password (e.g., Shared Mailbox). 
-* * This setup requires more work but doesn't require a password for an email account. 
+    * This setup requires more work but doesn't require a password for an email account. 
 * Option 2: Use an account that has an Email & Password
-* * This approach requires less tinkering to get working as you do not need to mess with DNS records
+    * This approach requires less tinkering to get working as you do not need to mess with DNS records
 
 I'll demonstrate how to configure both from the OFF365 perspective. 
 
@@ -229,29 +229,29 @@ To utilize security defaults within your organization, a Mail Flow connector may
 
 ![image](https://user-images.githubusercontent.com/107972707/212807476-6c1fbbb2-ed92-437c-bea5-ba81b174ecbb.png)
 
-* * New Connector
-* * * Connection from: Your Organization's email server
-* * * Click Next:
+    * New Connector
+        * Connection from: Your Organization's email server
+        * Click Next:
 
 ![image](https://user-images.githubusercontent.com/107972707/212807730-7ad2dfed-8098-438f-9b2c-d053f8eeccfd.png)
 
-* * Connector Name
-* * * Name: On-Premises to OFF365
-* * * What do you want to do after connector is saved?
-* * * * Turn it on: Check
-* * * * Retain internal Exchange email headers (recommended): Check
-* * * Click Next:
+    * Connector Name
+        * Name: On-Premises to OFF365
+        * What do you want to do after connector is saved?
+            * Turn it on: Check
+            * Retain internal Exchange email headers (recommended): Check
+        * Click Next:
 
 ![image](https://user-images.githubusercontent.com/107972707/212808146-c930c6cb-c16e-4d4a-b06f-710804c47808.png)
 
-* * * Authenticating sent email
-* * * * How should Office 365 identify email from your email server?
-* * * * Select 'By verifying that the IP Address of the sending server matches one of the following IP addresses, which belong exclusively to your organization'. Add the IP Address or IP Addresses from Step 3 into this field and click the blue '+' icon:
+        * Authenticating sent email
+            * How should Office 365 identify email from your email server?
+            * Select 'By verifying that the IP Address of the sending server matches one of the following IP addresses, which belong exclusively to your organization'. Add the IP Address or IP Addresses from Step 3 into this field and click the blue '+' icon:
 
 ![image](https://user-images.githubusercontent.com/107972707/212808524-7a8c9687-792e-47c3-8c76-04139cea6576.png)
 
-* * * Review Connector
-* * * * Click Create Connector
+        * Review Connector
+            * Click Create Connector
 
 ![image](https://user-images.githubusercontent.com/107972707/212808601-a7266605-1910-4636-a48d-e75b3c5fb427.png)
 
