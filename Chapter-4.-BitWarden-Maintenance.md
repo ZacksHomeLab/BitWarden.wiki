@@ -207,6 +207,21 @@ Replace 'yourdomain' with your actual domain. Also, if you used a different mail
 | globalSettings__mail__smtp__ssl      | false                                      |
 | globalSettings__mail__smtp__username | bitwarden@yourdomain.com                   |
 
+NOTE: If you receive errors, such as:
+```
+Exception: Send-ZHLBWEmail: Failed sending email due to Error in processing. The server response was: 5.7.3 STARTTLS is required
+```
+Set your values to the following (these are hypothetical shared-mailbox settings):
+```
+| Variables                            | Values                                     |
+|--------------------------------------|--------------------------------------------|
+| globalSettings__mail__smtp__host     | yourdomain-com.mail.protection.outlook.com |
+| globalSettings__mail__smtp__port     | 25                                         |
+| globalSettings__mail__smtp__ssl      | true                                       |
+| globalSettings__mail__smtp__username | bitwarden@yourdomain.com                   |
+```
+If you are using password authentication rather than a shared inbox, you may need to set `globalSettings__mail__smtp__host` to `smtp.office365.com`.
+
 * Open the global environments file and apply your values:
 
 ```
