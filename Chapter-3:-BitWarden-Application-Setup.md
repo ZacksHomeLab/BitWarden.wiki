@@ -29,20 +29,22 @@
 ## Step 2a. Uninstall Old Version
 * Uninstall older versions of docker:
 
-`sudo apt-get -y remove docker docker-engine docker.io containerd runc`
+```
+sudo apt-get -y remove docker docker-engine docker.io containerd runc
+```
 
 ## Step 2b. Install using the repository
 1. Update the apt package index and install packages to allow apt to use a repository over HTTPS:
 
 ```
-sudo apt-get -y update
+sudo apt-get -y update && \
 sudo apt-get -y install ca-certificates curl gnupg lsb-release
 ```
 
 2. Add Docker's official GPG key:
 
 ```
-sudo mkdir -p /etc/apt/keyrings
+sudo mkdir -p /etc/apt/keyrings && \
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
 ```
  
@@ -56,16 +58,22 @@ $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev
 
 4. Update the apt package index:
 
-`sudo apt-get -y update`
+```
+sudo apt-get -y update
+```
  
 5. Install Docker Engine, containerd, and Docker Compose:
 
-`sudo apt-get -y install docker-ce docker-ce-cli containerd.io docker-compose-plugin`
+```
+sudo apt-get -y install docker-ce docker-ce-cli containerd.io docker-compose-plugin
+```
 
 # Step 3. Create BitWarden Service Account
 * Create the BitWarden account. This account will be added to our docker group:
 
-`sudo adduser bitwarden --no-create-home --ingroup docker`
+```
+sudo adduser bitwarden --no-create-home --ingroup docker
+```
 
 # Step 4. Configure Firewall for HTPT & HTTPS
 * We will need to open HTTP/HTTPs for BitWarden. This will vary per environment but for my example, I'll only allow HTTP/HTTPS to my 1 VLAN:
@@ -102,35 +110,51 @@ sudo ufw reload
 * Install Certbot and its ACME Challenger
 1. Update the System:
 
-`sudo apt-get -y update`
+```
+sudo apt-get -y update
+```
 
 2. Remove certbot:
 
-`sudo apt-get -y remove certbot`
+```
+sudo apt-get -y remove certbot
+```
  
 3. Install Snapd:
 
-`sudo apt-get -y install snapd`
+```
+sudo apt-get -y install snapd
+```
  
 4. Install Snap Core and refresh it:
 
-`sudo snap install core; sudo snap refresh core`
+```
+sudo snap install core; sudo snap refresh core
+```
  
 5. Install Certbot:
 
-`sudo snap install --classic certbot`
+```
+sudo snap install --classic certbot
+```
  
 6. Prepare the cerbot command:
 
-`sudo ln -s /snap/bin/certbot /usr/bin/certbot`
+```
+sudo ln -s /snap/bin/certbot /usr/bin/certbot
+```
  
 7. Confirm plugin containment level
 
-`sudo snap set certbot trust-plugin-with-root=ok`
+```
+sudo snap set certbot trust-plugin-with-root=ok
+```
  
 8. Finally, install the cloudflare certbot plugin:
 
-`sudo snap install certbot-dns-cloudflare`
+```
+sudo snap install certbot-dns-cloudflare
+```
  
 ## Step 5c. Create Let's Encrypt Credential File
 1. This file will hold your CloudFlare API Token created in Step 5a.
@@ -144,7 +168,7 @@ EOF
 2. Update the file's permissions:
 
 ```
-sudo chmod 600 ~/acme.credentials
+sudo chmod 600 ~/acme.credentials && \
 sudo chown root:root ~/acme.credentials
 ```
  
@@ -206,7 +230,9 @@ sudo certbot certonly --dns-cloudflare --dns-cloudflare-credentials ~/acme.crede
 # Step 8. Install BitWarden
 1. Create the BitWarden directory:
 
-`sudo mkdir /opt/bitwarden`
+```
+sudo mkdir /opt/bitwarden
+```
  
 2. Assign permissions to this directory:
 
@@ -217,23 +243,33 @@ sudo chown -R bitwarden /opt/bitwarden
  
 3. switch to the BitWarden user:
 
-`sudo su bitwarden`
+```
+sudo su bitwarden
+```
  
 4. Change to BitWarden's directory:
 
-`cd /opt/bitwarden`
+```
+cd /opt/bitwarden
+```
  
 5. Download BitWarden's installation file:
 
-`curl -Lso bitwarden.sh https://go.btwrdn.co/bw-sh`
+```
+curl -Lso bitwarden.sh https://go.btwrdn.co/bw-sh
+```
  
 6. Set the file's permissions:
 
-`chmod +x bitwarden.sh`
+```
+chmod +x bitwarden.sh
+```
  
 7. Run the installer:
 
-`./bitwarden.sh install`
+```
+./bitwarden.sh install
+```
  
 * * Enter the domain of your BitWarden instance (e.g., bitwarden.example.com)
 * * Do you want to use Let's Encrypt to Generate a SSL Certificate?: This varies on your environment. If you used an ACME challenger, you will select 'n' for this question. Since I did, I'll be inputting 'n'
@@ -248,7 +284,9 @@ sudo chown -R bitwarden /opt/bitwarden
 # Step 9. Update SSL Settings in BitWarden's Configuration File
 * While still as the bitwarden user on your server, let's open our configuration file for BitWarden:
 
-`nano /opt/bitwarden/bwdata/config.yml`
+```
+nano /opt/bitwarden/bwdata/config.yml
+```
  
 * Update the following lines:
 
@@ -270,7 +308,9 @@ sudo chown -R bitwarden /opt/bitwarden
 * Save the file
 * Rebuild BitWarden to apply our changes:
 
-`bash /opt/bitwarden/bitwarden.sh rebuild`
+```
+bash /opt/bitwarden/bitwarden.sh rebuild
+```
 
 # Step 10. Copy SSL Certificates & Initialize BitWarden
 * Before we switch out of our BitWarden service account, let's create the directory that will house our SSL certificates (replace example.com with your domain's name):
@@ -284,7 +324,9 @@ mkdir /opt/bitwarden/bwdata/ssl/bitwarden.example.com
 * Once you created your SSL directory, you'll need to switch off of the BitWarden account and have access to an account with sudoer privileges
 * BitWarden will need access to our SSL certificates. Let's Encrypt defaults them to the following directory (replace example.com with your domain):
 
-`/etc/letsencrypt/live/bitwarden.example.com/`
+```
+/etc/letsencrypt/live/bitwarden.example.com/
+```
  
 * We'll need to copy the files within the above directory (obviously replace example.com with your domain) so that BitWarden can access said certificates. This can be fixed by running the following commands:
 * Update example.com with your domain's name:
@@ -299,7 +341,9 @@ yes | sudo cp -Lf /etc/letsencrypt/live/bitwarden.example.com/privkey.pem /opt/b
 
 * Set the permissions of the SSL certificates (replace example.com with your domain's name):
 
-`sudo chown -R bitwarden /opt/bitwarden/bwdata/ssl/bitwarden.example.com/`
+```
+sudo chown -R bitwarden /opt/bitwarden/bwdata/ssl/bitwarden.example.com/
+```
  
 * Initialize BitWarden:
 
@@ -341,11 +385,15 @@ Create Email Account
 * Now that I have my new BitWarden email account, I'll need to SSH into my BitWarden server and edit the global environment variables file.
 * Switch to the BitWarden service account:
 
-`sudo su bitwarden`
+```
+sudo su bitwarden
+```
  
 * Open the global environment variables file:
 
-`nano /opt/bitwarden/bwdata/env/global.override.env`
+```
+nano /opt/bitwarden/bwdata/env/global.override.env
+```
  
 * This file will have SMTP variables for you to configure and is dependent on your environment. For my environment, I will be using NameCheap's SMTP settings and my newly created email account.
 * Here's the table of variables that may require updating:
@@ -363,17 +411,23 @@ Create Email Account
 * Save the file
 * Restart BitWarden:
 
-`bash /opt/bitwarden/bitwarden.sh restart`
+```
+bash /opt/bitwarden/bitwarden.sh restart
+```
 
 # Step 13. Promote Self-Hosted BitWarden Account to Admin
 * Now, you'll need to elevate your newly created BitWarden account as the Organization Admin.
 * SSH back into your BitWarden server if you have not done so already and switch to the BitWarden service account:
 
-`sudo su bitwarden`
+```
+sudo su bitwarden
+```
  
 * Open the BitWarden Global Environment file:
 
-`nano /opt/bitwarden/bwdata/env/global.override.env`
+```
+nano /opt/bitwarden/bwdata/env/global.override.env
+```
 
 * To add our newly created BitWarden account as an admin, we'll need to adjust the adminSettings__admins= line, like so:
 
@@ -388,7 +442,9 @@ adminSettings__admins=zack@zackshomelab.com,example2@zackshomelab.com
 * Save the file
 * Restart BitWarden:
 
-`bash /opt/bitwarden/bitwarden.sh restart`
+```
+bash /opt/bitwarden/bitwarden.sh restart
+```
  
 * Once BitWarden has restarted, browse to the admin panel (replace example.com with your domain): https://bitwarden.example.com/
 * Log out of BitWarden if you were logged in before the restart
